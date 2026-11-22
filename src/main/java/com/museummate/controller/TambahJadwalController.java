@@ -5,8 +5,11 @@ import com.museummate.model.Koleksi;
 import com.museummate.service.JadwalService;
 import com.museummate.service.KoleksiService;
 import com.museummate.util.AlertHelper;
+import com.museummate.util.DateUtil;
 import com.museummate.util.SessionManager;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -23,6 +26,7 @@ import java.util.List;
  */
 public class TambahJadwalController {
 
+    @FXML private TextField txtCariKoleksi;
     @FXML private ComboBox<Koleksi> cmbKoleksi;
     @FXML private DatePicker dpTanggalRencana;
     @FXML private TextField txtKegiatan;
@@ -30,11 +34,30 @@ public class TambahJadwalController {
 
     private final JadwalService jadwalService = new JadwalService();
     private final KoleksiService koleksiService = new KoleksiService();
+    private final ObservableList<Koleksi> masterKoleksiList = FXCollections.observableArrayList();
+    private FilteredList<Koleksi> filteredKoleksiList;
     private Runnable onSuccessCallback;
 
     @FXML
     public void initialize() {
         dpTanggalRencana.setValue(LocalDate.now().plusDays(7));
+        filteredKoleksiList = new FilteredList<>(masterKoleksiList, p -> true);
+        cmbKoleksi.setItems(filteredKoleksiList);
+
+        if (txtCariKoleksi != null) {
+            txtCariKoleksi.textProperty().addListener((obs, oldVal, newVal) -> {
+                filteredKoleksiList.setPredicate(k -> {
+                    if (newVal == null || newVal.trim().isEmpty()) return true;
+                    String q = newVal.toLowerCase().trim();
+                    return (k.getKodeRegistrasi() != null && k.getKodeRegistrasi().toLowerCase().contains(q)) ||
+                           (k.getNama() != null && k.getNama().toLowerCase().contains(q));
+                });
+                if (!filteredKoleksiList.isEmpty()) {
+                    cmbKoleksi.setValue(filteredKoleksiList.get(0));
+                }
+            });
+        }
+
         try {
             List<Koleksi> list = koleksiService.getAllKoleksi();
             if (SessionManager.getInstance().hasSpesialisasi()) {
@@ -43,7 +66,10 @@ public class TambahJadwalController {
                     list = list.stream().filter(k -> k.getKategori() == spec).toList();
                 }
             }
-            cmbKoleksi.setItems(FXCollections.observableArrayList(list));
+            masterKoleksiList.setAll(list);
+            if (!filteredKoleksiList.isEmpty()) {
+                cmbKoleksi.setValue(filteredKoleksiList.get(0));
+            }
         } catch (SQLException e) {
             AlertHelper.showError("Kesalahan", "Gagal memuat daftar koleksi: " + e.getMessage());
         }
@@ -51,13 +77,12 @@ public class TambahJadwalController {
 
     public void setKoleksiTarget(Koleksi target) {
         if (target != null) {
-            for (Koleksi k : cmbKoleksi.getItems()) {
-                if (k.getIdKoleksi() == target.getIdKoleksi()) {
-                    cmbKoleksi.setValue(k);
-                    cmbKoleksi.setDisable(true);
-                    break;
-                }
+            if (txtCariKoleksi != null) {
+                txtCariKoleksi.setText(target.getKodeRegistrasi());
+                txtCariKoleksi.setDisable(true);
             }
+            cmbKoleksi.setValue(target);
+            cmbKoleksi.setDisable(true);
         }
     }
 
@@ -77,6 +102,18 @@ public class TambahJadwalController {
         if (tgl == null) {
             AlertHelper.showWarning("Validasi", "Tanggal rencana wajib diisi.");
             return;
+        }
+
+        if (tgl.isBefore(LocalDate.now())) {
+            boolean lanjut = AlertHelper.showConfirmation(
+                    "Konfirmasi Tanggal Lampau",
+                    "Tanggal Rencana di Masa Lalu",
+                    "Tanggal rencana perawatan yang dipilih (" + DateUtil.formatIndonesian(tgl) + 
+                    ") berada di masa lalu.\nJadwal ini akan langsung berstatus 'Terlambat' (Overdue).\nApakah Anda yakin ingin tetap menyimpannya?"
+            );
+            if (!lanjut) {
+                return;
+            }
         }
 
         String kegiatan = txtKegiatan.getText();

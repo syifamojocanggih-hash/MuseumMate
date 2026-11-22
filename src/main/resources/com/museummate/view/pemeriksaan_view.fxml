@@ -30,13 +30,14 @@
     <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="10">
         <TableView fx:id="tablePemeriksaan" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="colTanggal" text="Tanggal Pemeriksaan" prefWidth="150.0" />
-                <TableColumn fx:id="colKode" text="Kode Koleksi" prefWidth="120.0" />
-                <TableColumn fx:id="colNama" text="Nama Koleksi" prefWidth="240.0" />
-                <TableColumn fx:id="colKondisiHasil" text="Kondisi Hasil" prefWidth="130.0" />
-                <TableColumn fx:id="colTindakan" text="Tindakan Konservasi" prefWidth="250.0" />
-                <TableColumn fx:id="colCatatan" text="Catatan Khusus" prefWidth="240.0" />
-                <TableColumn fx:id="colPetugas" text="Petugas Pencatat" prefWidth="160.0" />
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="120.0" />
+                <TableColumn fx:id="colKode" text="Kode" prefWidth="105.0" />
+                <TableColumn fx:id="colNama" text="Nama Koleksi" prefWidth="195.0" />
+                <TableColumn fx:id="colKondisiHasil" text="Kondisi" prefWidth="95.0" />
+                <TableColumn fx:id="colTindakan" text="Tindakan Konservasi" prefWidth="190.0" />
+                <TableColumn fx:id="colCatatan" text="Catatan Khusus" prefWidth="165.0" />
+                <TableColumn fx:id="colFotoBukti" text="Foto Bukti" prefWidth="95.0" />
+                <TableColumn fx:id="colPetugas" text="Petugas" prefWidth="115.0" />
             </columns>
             <placeholder>
                 <Label text="Belum ada riwayat pemeriksaan fisik yang tercatat." />

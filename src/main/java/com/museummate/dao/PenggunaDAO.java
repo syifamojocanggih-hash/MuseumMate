@@ -67,7 +67,7 @@ public class PenggunaDAO {
             ps.setString(2, user.getPasswordHash());
             ps.setString(3, user.getNamaLengkap());
             ps.setString(4, user.getPeran().name());
-            ps.setString(5, user.getSpesialisasi());
+            ps.setString(5, user.getSpesialisasi() != null ? user.getSpesialisasi() : "SEMUA");
             ps.setBoolean(6, user.isAktif());
 
             int affected = ps.executeUpdate();
@@ -100,7 +100,7 @@ public class PenggunaDAO {
             }
             ps.setString(idx++, user.getNamaLengkap());
             ps.setString(idx++, user.getPeran().name());
-            ps.setString(idx++, user.getSpesialisasi());
+            ps.setString(idx++, user.getSpesialisasi() != null ? user.getSpesialisasi() : "SEMUA");
             ps.setBoolean(idx++, user.isAktif());
             ps.setInt(idx, user.getIdPengguna());
 

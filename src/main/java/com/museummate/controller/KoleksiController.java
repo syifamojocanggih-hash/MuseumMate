@@ -313,31 +313,31 @@ public class KoleksiController {
                 boxIndikatorPerawatan.setStyle("-fx-background-color: #fef2f2; -fx-border-color: #fecaca; -fx-border-width: 1.5px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 9px 11px;");
                 if (lblIndikatorIcon != null) lblIndikatorIcon.setText("🔴");
                 if (lblIndikatorTitle != null) {
-                    lblIndikatorTitle.setText("BUTUH SEGERA DIRAWAT");
+                    lblIndikatorTitle.setText("KONDISI: " + kondisi.getLabel().toUpperCase());
                     lblIndikatorTitle.setStyle("-fx-font-size: 11.5px; -fx-font-weight: 800; -fx-text-fill: #dc2626;");
                 }
                 if (lblIndikatorDesc != null) {
-                    lblIndikatorDesc.setText("Fisik koleksi terindikasi mengalami kerusakan (" + kondisi.getLabel() + "). Tindakan restorasi konservasi mendesak!");
+                    lblIndikatorDesc.setText("Fisik koleksi berstatus " + kondisi.getLabel() + ". Tindakan restorasi konservasi mendesak!");
                 }
             } else if (kondisi == KondisiKoleksi.CUKUP) {
                 boxIndikatorPerawatan.setStyle("-fx-background-color: #fffbeb; -fx-border-color: #fde68a; -fx-border-width: 1.5px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 9px 11px;");
                 if (lblIndikatorIcon != null) lblIndikatorIcon.setText("🟡");
                 if (lblIndikatorTitle != null) {
-                    lblIndikatorTitle.setText("PERLU PEMBERSIHAN & PRESERVASI");
+                    lblIndikatorTitle.setText("KONDISI: " + kondisi.getLabel().toUpperCase());
                     lblIndikatorTitle.setStyle("-fx-font-size: 11.5px; -fx-font-weight: 800; -fx-text-fill: #d97706;");
                 }
                 if (lblIndikatorDesc != null) {
-                    lblIndikatorDesc.setText("Kondisi fisik cukup stabil, namun memerlukan pembersihan debu berkala atau stabilisasi kelembaban.");
+                    lblIndikatorDesc.setText("Kondisi fisik stabil (" + kondisi.getLabel() + "), namun memerlukan pembersihan debu berkala atau stabilisasi kelembaban.");
                 }
             } else {
                 boxIndikatorPerawatan.setStyle("-fx-background-color: #f0fdf4; -fx-border-color: #bbf7d0; -fx-border-width: 1.5px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 9px 11px;");
                 if (lblIndikatorIcon != null) lblIndikatorIcon.setText("🟢");
                 if (lblIndikatorTitle != null) {
-                    lblIndikatorTitle.setText("KONDISI BAGUS / PRIMA");
+                    lblIndikatorTitle.setText("KONDISI: " + kondisi.getLabel().toUpperCase());
                     lblIndikatorTitle.setStyle("-fx-font-size: 11.5px; -fx-font-weight: 800; -fx-text-fill: #16a34a;");
                 }
                 if (lblIndikatorDesc != null) {
-                    lblIndikatorDesc.setText("Benda koleksi dalam keadaan prima, terawat baik, dan aman dalam ruang penyimpanan/pameran.");
+                    lblIndikatorDesc.setText("Benda koleksi dalam kondisi " + kondisi.getLabel() + ", terawat baik, dan aman dalam ruang penyimpanan/pameran.");
                 }
             }
 
@@ -420,6 +420,7 @@ public class KoleksiController {
         }
         cmbKondisiFilter.setValue(null);
         loadDataKoleksi();
+        updateSidePreview(null);
     }
 
     @FXML
@@ -689,6 +690,8 @@ public class KoleksiController {
             try {
                 LaporanService.exportLaporanKoleksiPdf(dataList, file);
                 AlertHelper.showInfo("Ekspor Berhasil", "Laporan PDF berhasil disimpan di:\n" + file.getAbsolutePath());
+            } catch (java.io.FileNotFoundException e) {
+                AlertHelper.showError("Berkas Terkunci", "Gagal menyimpan laporan PDF:\nBerkas sedang dibuka atau dikunci oleh program lain (misal Adobe Reader/Browser).\nSilakan tutup program penampil PDF Anda terlebih dahulu.");
             } catch (Exception e) {
                 AlertHelper.showError("Ekspor Gagal", "Gagal menyimpan laporan PDF: " + e.getMessage());
             }

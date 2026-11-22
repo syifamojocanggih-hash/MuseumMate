@@ -46,6 +46,9 @@ public class PemeriksaanService {
         if (p.getTindakan() == null || p.getTindakan().trim().isEmpty()) {
             throw new IllegalArgumentException("Tindakan pemeriksaan wajib diisi.");
         }
+        if (p.getFotoKondisi() == null || p.getFotoKondisi().trim().isEmpty()) {
+            throw new IllegalArgumentException("Foto bukti pembersihan/pemeriksaan wajib dilampirkan.");
+        }
 
         // Petugas aktif jika belum diset
         if (p.getIdPengguna() <= 0 && SessionManager.getInstance().isLoggedIn()) {

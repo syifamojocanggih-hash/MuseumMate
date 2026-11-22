@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -19,6 +20,7 @@
     <VBox spacing="12">
         <VBox spacing="4">
             <Label text="Pilih Koleksi yang Diperiksa *" styleClass="form-label" />
+            <TextField fx:id="txtCariKoleksi" promptText="🔍 Ketik kode / nama koleksi untuk memfilter..." />
             <ComboBox fx:id="cmbKoleksi" maxWidth="Infinity" promptText="-- Pilih Benda Koleksi --" />
         </VBox>
 
@@ -49,13 +51,37 @@
             <Label text="Catatan Pengamatan Khusus" styleClass="form-label" />
             <TextArea fx:id="txtCatatan" prefRowCount="3" promptText="Temuan kondisi fisik, retakan mikro, kelembaban, dll." wrapText="true" />
         </VBox>
+
+        <!-- Komponen Unggah Foto Bukti Wajib (PRD Audit Preservasi) -->
+        <VBox spacing="6">
+            <HBox alignment="CENTER_LEFT" spacing="6">
+                <Label text="Foto Bukti Pembersihan / Pemeriksaan *" styleClass="form-label" />
+                <Label text="(WAJIB DILAMPIRKAN)" style="-fx-font-size: 10px; -fx-text-fill: #dc2626; -fx-font-weight: bold;" />
+            </HBox>
+
+            <HBox spacing="14" alignment="CENTER_LEFT" style="-fx-padding: 10px 14px; -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                <StackPane prefWidth="76.0" prefHeight="76.0" style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-radius: 6px; -fx-background-radius: 6px;">
+                    <ImageView fx:id="imgPreviewFoto" fitWidth="72.0" fitHeight="72.0" preserveRatio="true" />
+                    <Label fx:id="lblNoFotoPlaceholder" text="📷 Belum ada foto" style="-fx-font-size: 9px; -fx-text-fill: #94a3b8; -fx-text-alignment: CENTER;" wrapText="true" alignment="CENTER" />
+                </StackPane>
+
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Button fx:id="btnPilihFoto" text="📁 Pilih Berkas Foto..." onAction="#handlePilihFoto" styleClass="btn-secondary" style="-fx-font-size: 11px;" />
+                        <Button fx:id="btnHapusFoto" text="🗑️ Hapus" onAction="#handleHapusFoto" styleClass="btn-danger" style="-fx-font-size: 11px;" visible="false" />
+                    </HBox>
+                    <Label fx:id="lblNamaFileFoto" text="Belum ada berkas foto dipilih (Format: JPG, JPEG, PNG)" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+                    <Label fx:id="lblFotoError" text="Foto bukti pembersihan wajib dilampirkan sebelum menyimpan." style="-fx-font-size: 10.5px; -fx-text-fill: #dc2626; -fx-font-weight: bold;" />
+                </VBox>
+            </HBox>
+        </VBox>
     </VBox>
 
     <Separator />
 
     <HBox alignment="CENTER_RIGHT" spacing="12">
         <Button text="Batal" onAction="#handleBatal" styleClass="btn-secondary" />
-        <Button text="Simpan Pemeriksaan" onAction="#handleSimpan" styleClass="btn-primary" />
+        <Button fx:id="btnSimpan" text="Simpan Pemeriksaan" onAction="#handleSimpan" styleClass="btn-primary" disable="true" />
     </HBox>
 
 </VBox>

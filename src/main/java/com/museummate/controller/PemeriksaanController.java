@@ -15,14 +15,21 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
@@ -42,6 +49,7 @@ public class PemeriksaanController {
     @FXML private TableColumn<Pemeriksaan, String> colKondisiHasil;
     @FXML private TableColumn<Pemeriksaan, String> colTindakan;
     @FXML private TableColumn<Pemeriksaan, String> colCatatan;
+    @FXML private TableColumn<Pemeriksaan, String> colFotoBukti;
     @FXML private TableColumn<Pemeriksaan, String> colPetugas;
 
     private final PemeriksaanService pemeriksaanService = new PemeriksaanService();
@@ -92,9 +100,94 @@ public class PemeriksaanController {
 
         colTindakan.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTindakan()));
         colCatatan.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCatatan()));
+
+        colFotoBukti.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFotoKondisi()));
+        colFotoBukti.setCellFactory(col -> new TableCell<>() {
+            private final Button btnLihat = new Button("📷 Bukti");
+            {
+                btnLihat.getStyleClass().add("btn-secondary");
+                btnLihat.setStyle("-fx-font-size: 11px; -fx-padding: 3px 8px; -fx-cursor: hand;");
+            }
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.trim().isEmpty()) {
+                    setText("-");
+                    setGraphic(null);
+                    setAlignment(Pos.CENTER);
+                } else {
+                    setText(null);
+                    btnLihat.setOnAction(e -> {
+                        Pemeriksaan p = getTableView().getItems().get(getIndex());
+                        tampilkanDialogFotoBukti(p);
+                    });
+                    setGraphic(btnLihat);
+                    setAlignment(Pos.CENTER);
+                }
+            }
+        });
+
         colPetugas.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNamaPetugas()));
 
         tablePemeriksaan.setItems(pemeriksaanList);
+    }
+
+    private void tampilkanDialogFotoBukti(Pemeriksaan p) {
+        if (p == null) return;
+
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Foto Bukti Pemeriksaan / Pembersihan");
+        dialog.setHeaderText("Benda Koleksi: " + p.getKodeKoleksi() + " - " + p.getNamaKoleksi());
+        dialog.initModality(Modality.APPLICATION_MODAL);
+
+        VBox content = new VBox(12);
+        content.setPadding(new javafx.geometry.Insets(16));
+        content.setAlignment(Pos.CENTER);
+
+        ImageView imgView = new ImageView();
+        imgView.setFitWidth(420);
+        imgView.setFitHeight(300);
+        imgView.setPreserveRatio(true);
+
+        String pathStr = p.getFotoKondisi();
+        boolean loaded = false;
+        if (pathStr != null && !pathStr.trim().isEmpty()) {
+            File f = new File(pathStr);
+            if (f.exists()) {
+                imgView.setImage(new Image(f.toURI().toString()));
+                loaded = true;
+            } else {
+                java.io.InputStream is = getClass().getResourceAsStream("/" + pathStr);
+                if (is != null) {
+                    imgView.setImage(new Image(is));
+                    loaded = true;
+                }
+            }
+        }
+
+        if (!loaded) {
+            Label lblNoImg = new Label("⚠️ Berkas foto fisik tidak ditemukan pada direktori penyimpanan.");
+            lblNoImg.setStyle("-fx-text-fill: #dc2626; -fx-font-size: 11px;");
+            content.getChildren().add(lblNoImg);
+        } else {
+            content.getChildren().add(imgView);
+        }
+
+        VBox metaBox = new VBox(4);
+        metaBox.setStyle("-fx-background-color: #f8fafc; -fx-padding: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px;");
+        metaBox.getChildren().addAll(
+                new Label("Petugas Konservator : " + p.getNamaPetugas()),
+                new Label("Tanggal Pemeriksaan : " + DateUtil.formatIndonesian(p.getTanggalPemeriksaan())),
+                new Label("Kondisi Hasil       : " + p.getKondisiHasil().getLabel()),
+                new Label("Tindakan Konservasi : " + p.getTindakan()),
+                new Label("Catatan Khusus      : " + (p.getCatatan() != null && !p.getCatatan().isEmpty() ? p.getCatatan() : "-")),
+                new Label("Lokasi Berkas       : " + (p.getFotoKondisi() != null ? p.getFotoKondisi() : "-"))
+        );
+
+        content.getChildren().add(metaBox);
+        dialog.getDialogPane().setContent(content);
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+        dialog.showAndWait();
     }
 
     private void loadKoleksiComboBox() {

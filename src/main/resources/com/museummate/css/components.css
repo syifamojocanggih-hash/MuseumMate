@@ -1,0 +1,238 @@
+/* ==========================================================================
+   MuseumMate Reusable UI Components (Cards, Buttons, Tables, Forms, Badges)
+   ========================================================================== */
+
+/* Modern Cards */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e8ecf4;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.03), 8, 0, 0, 2);
+}
+
+.card-title {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0f172a;
+}
+
+.card-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+/* ==========================================================================
+   Buttons (Primary Solid vs Secondary Outline vs Danger)
+   ========================================================================== */
+.btn-primary {
+    -fx-background-color: #174C78;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(23, 76, 120, 0.20), 4, 0, 0, 1);
+}
+
+.btn-primary:hover {
+    -fx-background-color: #12395b;
+    -fx-effect: dropshadow(gaussian, rgba(23, 76, 120, 0.35), 6, 0, 0, 2);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #0d2a44;
+}
+
+.btn-primary:disabled {
+    -fx-background-color: #94a3b8;
+    -fx-opacity: 0.65;
+    -fx-cursor: default;
+    -fx-effect: null;
+}
+
+.btn-secondary {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #334155;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1.2px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+    -fx-text-fill: #0f172a;
+}
+
+.btn-danger {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+    -fx-border-color: #fca5a5;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1.2px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #dc2626;
+}
+
+/* ==========================================================================
+   Form Controls (Inputs, Combo, DatePicker)
+   ========================================================================== */
+.form-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #334155;
+}
+
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1.2px;
+    -fx-padding: 6px 10px;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #0f172a;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #174C78;
+    -fx-effect: dropshadow(gaussian, rgba(23, 76, 120, 0.16), 6, 0, 0, 1);
+}
+
+.text-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1.2px;
+    -fx-font-size: 12.5px;
+}
+
+.text-area:focused {
+    -fx-border-color: #174C78;
+}
+
+/* ==========================================================================
+   Modern TableView (Crisp Headers, Striped Rows, Hover Transitions)
+   ========================================================================== */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12px 12px 0 0;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1.5px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 9px 12px;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #475569;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f1f5f9;
+    -fx-border-width: 0 0 1px 0;
+    -fx-cell-size: 38px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #1e293b;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fafbfc;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #f0f7ff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e0f2fe;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #0369a1;
+    -fx-font-weight: 600;
+}
+
+/* ==========================================================================
+   Status & Urgency Badges
+   ========================================================================== */
+.badge-kritis {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+    -fx-font-weight: 800;
+    -fx-font-size: 10px;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #fca5a5;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+}
+
+.badge-tinggi {
+    -fx-background-color: #ffedd5;
+    -fx-text-fill: #c2410c;
+    -fx-font-weight: 800;
+    -fx-font-size: 10px;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #fed7aa;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+}
+
+.badge-sedang {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #b45309;
+    -fx-font-weight: 800;
+    -fx-font-size: 10px;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #fde68a;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+}
+
+.badge-rendah, .badge-success {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #15803d;
+    -fx-font-weight: 800;
+    -fx-font-size: 10px;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #bbf7d0;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+}

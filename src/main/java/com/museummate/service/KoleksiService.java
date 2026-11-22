@@ -34,6 +34,10 @@ public class KoleksiService {
         return koleksiDAO.searchAndFilter(keyword, kategori, kondisi);
     }
 
+    public List<Koleksi> findPotentialDuplicates(String nama, KategoriKoleksi kategori, int excludeId) throws SQLException {
+        return koleksiDAO.findPotentialDuplicates(nama, kategori, excludeId);
+    }
+
     public void tambahKoleksi(Koleksi k) throws Exception {
         validasiDataInti(k);
 

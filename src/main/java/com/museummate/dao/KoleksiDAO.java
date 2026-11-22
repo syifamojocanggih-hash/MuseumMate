@@ -77,6 +77,26 @@ public class KoleksiDAO {
         return null;
     }
 
+    public List<Koleksi> findPotentialDuplicates(String nama, KategoriKoleksi kategori, int excludeId) throws SQLException {
+        List<Koleksi> duplicates = new ArrayList<>();
+        if (nama == null || nama.trim().isEmpty() || kategori == null) {
+            return duplicates;
+        }
+        String sql = BASE_SELECT_SQL + "WHERE k.kategori = ? AND LOWER(TRIM(k.nama)) = LOWER(TRIM(?)) AND k.id_koleksi != ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, kategori.name());
+            ps.setString(2, nama.trim());
+            ps.setInt(3, excludeId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    duplicates.add(mapResultSetToKoleksi(rs));
+                }
+            }
+        }
+        return duplicates;
+    }
+
     public List<Koleksi> searchAndFilter(String keyword, KategoriKoleksi kategori, KondisiKoleksi kondisi) throws SQLException {
         List<Koleksi> list = new ArrayList<>();
         StringBuilder sql = new StringBuilder(BASE_SELECT_SQL).append("WHERE 1=1 ");

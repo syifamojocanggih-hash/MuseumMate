@@ -1,0 +1,175 @@
+/* ==========================================================================
+   MuseumMate Base Styles & Layout Components
+   ========================================================================== */
+
+/* Global text fallback */
+.label {
+    -fx-text-fill: -color-text-main;
+}
+
+/* Slim Scrollbars (macOS / Modern Web Style) */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 7px;
+    -fx-padding: 0;
+}
+
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 7px;
+    -fx-padding: 0;
+}
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 6px;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ==========================================================================
+   Sidebar Navigation (Navy Sapphire #174C78)
+   ========================================================================== */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #174C78, #103859);
+    -fx-pref-width: 255px;
+    -fx-padding: 24px 16px;
+    -fx-border-color: #0d2f4d;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.sidebar-brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-letter-spacing: 0.5px;
+}
+
+.sidebar-brand-subtitle {
+    -fx-text-fill: #c8dcee;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dce7f3;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-font-size: 12.5px;
+    -fx-padding: 10px 16px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-text-fill: #ffffff;
+}
+
+.nav-button.active {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #174C78;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+}
+
+/* ==========================================================================
+   Top Header Bar & User Meta
+   ========================================================================== */
+.main-container {
+    -fx-background-color: #f4f6fb;
+}
+
+.top-navbar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e8ecf4;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 12px 28px;
+}
+
+.search-box {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 20px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 20px;
+    -fx-border-width: 1px;
+    -fx-padding: 2px 14px;
+    -fx-max-width: 380px;
+}
+
+.search-box:focused-within {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #174C78;
+    -fx-effect: dropshadow(gaussian, rgba(23, 76, 120, 0.18), 8, 0, 0, 2);
+}
+
+.search-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6px 4px;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 12.5px;
+}
+
+.avatar-circle {
+    -fx-background-color: #174C78;
+    -fx-background-radius: 20px;
+    -fx-min-width: 34px;
+    -fx-max-width: 34px;
+    -fx-min-height: 34px;
+    -fx-max-height: 34px;
+    -fx-alignment: CENTER;
+}
+
+.avatar-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.page-title {
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+.page-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #64748b;
+}

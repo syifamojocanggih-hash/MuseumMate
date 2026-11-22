@@ -40,6 +40,7 @@ public class PenggunaController {
     @FXML private TableColumn<Pengguna, String> colUsername;
     @FXML private TableColumn<Pengguna, String> colNamaLengkap;
     @FXML private TableColumn<Pengguna, String> colPeran;
+    @FXML private TableColumn<Pengguna, String> colSpesialisasi;
     @FXML private TableColumn<Pengguna, String> colStatus;
     @FXML private TableColumn<Pengguna, String> colDibuatPada;
     @FXML private Button btnToggleStatus;
@@ -53,6 +54,21 @@ public class PenggunaController {
         colUsername.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getUsername()));
         colNamaLengkap.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNamaLengkap()));
         colPeran.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPeran().getLabel()));
+        colSpesialisasi.setCellValueFactory(c -> new SimpleStringProperty(
+                c.getValue().getSpesialisasi() != null ? c.getValue().getSpesialisasi() : "SEMUA"));
+        colSpesialisasi.setCellFactory(col -> new TableCell<Pengguna, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    setStyle("-fx-text-fill: #1e293b; -fx-font-weight: 600; -fx-alignment: CENTER;");
+                }
+            }
+        });
         colStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStatusLabel()));
         colStatus.setCellFactory(col -> new TableCell<Pengguna, String>() {
             @Override
@@ -233,6 +249,23 @@ public class PenggunaController {
         cmbPeran.getItems().addAll(PeranPengguna.values());
         cmbPeran.setValue(toEdit != null ? toEdit.getPeran() : PeranPengguna.KONSERVATOR);
 
+        ComboBox<String> cmbSpesialisasi = new ComboBox<>();
+        cmbSpesialisasi.getItems().addAll("SEMUA", "ARTEFAK", "NASKAH", "LUKISAN", "FOSIL");
+        cmbSpesialisasi.setValue(toEdit != null && toEdit.getSpesialisasi() != null ? toEdit.getSpesialisasi() : "SEMUA");
+        if (cmbPeran.getValue() == PeranPengguna.ADMIN) {
+            cmbSpesialisasi.setValue("SEMUA");
+            cmbSpesialisasi.setDisable(true);
+        }
+
+        cmbPeran.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == PeranPengguna.ADMIN) {
+                cmbSpesialisasi.setValue("SEMUA");
+                cmbSpesialisasi.setDisable(true);
+            } else {
+                cmbSpesialisasi.setDisable(false);
+            }
+        });
+
         CheckBox chkAktif = new CheckBox("Akun Aktif (Dapat Login ke Sistem)");
         chkAktif.setSelected(toEdit != null ? toEdit.isAktif() : true);
 
@@ -244,8 +277,10 @@ public class PenggunaController {
         grid.add(txtPassword, 1, 2);
         grid.add(new Label("Hak Akses / Peran:"), 0, 3);
         grid.add(cmbPeran, 1, 3);
-        grid.add(new Label("Status Akun:"), 0, 4);
-        grid.add(chkAktif, 1, 4);
+        grid.add(new Label("Spesialisasi Kurasi:"), 0, 4);
+        grid.add(cmbSpesialisasi, 1, 4);
+        grid.add(new Label("Status Akun:"), 0, 5);
+        grid.add(chkAktif, 1, 5);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -264,6 +299,7 @@ public class PenggunaController {
                 target.setUsername(u);
                 target.setNamaLengkap(n);
                 target.setPeran(cmbPeran.getValue());
+                target.setSpesialisasi(cmbSpesialisasi.getValue() != null ? cmbSpesialisasi.getValue() : "SEMUA");
                 target.setAktif(chkAktif.isSelected());
 
                 if (!p.isEmpty()) {

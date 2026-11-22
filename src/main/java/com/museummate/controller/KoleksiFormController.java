@@ -22,6 +22,7 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
+import java.util.List;
 
 /**
  * Controller untuk dialog input dan ubah data koleksi (PRD F2 & F3).
@@ -218,6 +219,23 @@ public class KoleksiFormController {
                 f.setFormasiGeologi(txtFormasiGeologi.getText());
             }
 
+            // Pengecekan near-duplicate / nama kembar non-blocking
+            List<Koleksi> potDups = koleksiService.findPotentialDuplicates(
+                    txtNama.getText(), kategori, isEdit ? koleksi.getIdKoleksi() : 0);
+            if (!potDups.isEmpty()) {
+                Koleksi match = potDups.get(0);
+                boolean lanjut = AlertHelper.showConfirmation(
+                        "Peringatan Duplikasi Nama",
+                        "Koleksi Serupa Ditemukan",
+                        "Ditemukan koleksi lain dengan kategori '" + kategori.getLabel() + "' dan nama serupa:\n'" + 
+                        match.getNama() + "' (" + match.getKodeRegistrasi() + ").\n\n" +
+                        "Apakah Anda yakin ingin tetap menyimpan data ini sebagai koleksi fisik yang berbeda?"
+                );
+                if (!lanjut) {
+                    return;
+                }
+            }
+
             // Simpan ke Basis Data
             if (isEdit) {
                 koleksiService.ubahKoleksi(koleksi);
@@ -239,7 +257,21 @@ public class KoleksiFormController {
         } catch (IllegalArgumentException e) {
             AlertHelper.showWarning("Validasi Input", e.getMessage());
         } catch (Exception e) {
-            if (e.getMessage() != null && e.getMessage().contains("Duplicate entry")) {
+            boolean isDuplicate = false;
+            Throwable t = e;
+            while (t != null) {
+                if (t instanceof java.sql.SQLException se && (se.getErrorCode() == 1062 || "23000".equals(se.getSQLState()))) {
+                    isDuplicate = true;
+                    break;
+                }
+                if (t.getMessage() != null && t.getMessage().contains("Duplicate entry")) {
+                    isDuplicate = true;
+                    break;
+                }
+                t = t.getCause();
+            }
+
+            if (isDuplicate) {
                 AlertHelper.showError("Kode Registrasi Duplikat", "Kode registrasi '" + txtKodeRegistrasi.getText() + "' sudah terdaftar pada koleksi lain. Silakan gunakan kode unik yang berbeda.");
             } else {
                 AlertHelper.showError("Kesalahan Penyimpanan", "Gagal menyimpan koleksi: " + e.getMessage());
