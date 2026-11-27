@@ -5,104 +5,90 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <ScrollPane fx:id="rootPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.museummate.controller.DashboardController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #f4f6fb;">
+            fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #faf8f5;">
 
-    <VBox spacing="20" style="-fx-padding: 6px 0 24px 0;">
+    <VBox spacing="18" style="-fx-padding: 6px 0 24px 0;">
         <!-- Page Title & Header Bar -->
         <HBox alignment="CENTER_LEFT" spacing="16">
             <VBox spacing="3" HBox.hgrow="ALWAYS">
-                <Label text="Dashboard Ringkasan Operasional" styleClass="page-title" />
-                <Label text="Pemantauan kondisi fisik koleksi museum, status perawatan, grafik tren, dan kalkulasi prioritas otomatis." styleClass="page-subtitle" />
+                <Label text="Ringkasan Operasional" styleClass="page-title" />
+                <Label text="Kondisi fisik koleksi, status perawatan, dan prioritas otomatis." styleClass="page-subtitle" />
             </VBox>
-            <Button text="Segarkan Data" onAction="#refreshDashboard" styleClass="btn-secondary" />
+            <Button text="Segarkan Data" onAction="#refreshDashboard" styleClass="btn-secondary">
+                <graphic><FontIcon iconLiteral="fth-refresh-cw" iconSize="13" /></graphic>
+            </Button>
         </HBox>
 
-        <!-- Welcome Hero Banner with Museum Siola 3-Photo Carousel (Figma Frame 489) -->
-        <StackPane fx:id="heroBannerPane" styleClass="hero-card-carousel" minHeight="165.0" prefHeight="175.0">
-
-            <!-- Background Carousel Images (Right-aligned, Unmixed Display) -->
-            <StackPane fx:id="heroImageContainer" alignment="CENTER_RIGHT"
-                       styleClass="hero-carousel-image-container">
-                <ImageView fx:id="heroImgCurrent" fitHeight="175.0" preserveRatio="true" StackPane.alignment="CENTER_RIGHT">
-                    <image>
-                        <Image url="@../images/siola_banner_1.jpg" />
-                    </image>
-                </ImageView>
-                <ImageView fx:id="heroImgNext" fitHeight="175.0" preserveRatio="true" opacity="0.0" StackPane.alignment="CENTER_RIGHT">
-                    <image>
-                        <Image url="@../images/siola_banner_2.jpg" />
-                    </image>
-                </ImageView>
-            </StackPane>
-
-            <!-- Horizontal Gradient Overlay: Solid Dark on Left for Text, Feathering into Crisp Photo on Right -->
-            <Region styleClass="hero-carousel-gradient-overlay" mouseTransparent="true" />
-
-            <!-- Foreground Content: Greeting, Subtitle, and Action Buttons -->
-            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="hero-carousel-content">
-                <VBox spacing="12" HBox.hgrow="ALWAYS">
-                    <VBox spacing="4">
-                        <Label fx:id="lblHeroGreetingTitle" text="Selamat Datang, Kurator!"
-                               styleClass="hero-greeting-title" />
-                        <Label fx:id="lblHeroGreetingSub"
-                               text="Sistem mencatat jadwal perawatan aktif dan koleksi prioritas yang memerlukan perhatian konservasi hari ini."
-                               styleClass="hero-greeting-sub" wrapText="true" maxWidth="560.0" />
-                    </VBox>
-                    <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 4px 0 0 0;">
-                        <Button text="Buka Antrean Prioritas" onAction="#handleBukaPrioritas"
-                                styleClass="btn-primary" />
-                        <Button fx:id="btnHeroKelolaJadwal" text="Kelola Jadwal Perawatan" onAction="#handleBukaJadwal"
-                                styleClass="hero-btn-glass" />
-                        <Button fx:id="btnHeroCatatPemeriksaan" text="Catat Pemeriksaan Fisik" onAction="#handleBukaCatatPemeriksaan"
-                                styleClass="hero-btn-glass" />
-                    </HBox>
+        <!-- Compact Single-Row Heritage Welcome Banner + Subtle CTA -->
+        <StackPane fx:id="heroBannerPane" styleClass="hero-banner-compact" minHeight="64.0">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblHeroGreetingTitle" text="Perlu perhatian segera" styleClass="hero-greeting-title" />
+                    <Label fx:id="lblHeroGreetingSub"
+                           text="Memuat status jadwal dan prioritas konservasi..."
+                           styleClass="hero-greeting-sub" wrapText="true" />
                 </VBox>
+                <HBox alignment="CENTER_RIGHT" spacing="12" minWidth="-Infinity">
+                    <Button text="Antrean Prioritas" onAction="#handleBukaPrioritas" styleClass="hero-cta-gold" />
+                    <Button fx:id="btnHeroKelolaJadwal" text="Kelola Jadwal" onAction="#handleBukaJadwal" styleClass="hero-btn-link" />
+                    <Button fx:id="btnHeroCatatPemeriksaan" text="Catat Pemeriksaan" onAction="#handleBukaCatatPemeriksaan" styleClass="hero-btn-link" />
+                </HBox>
             </HBox>
         </StackPane>
 
-        <!-- 4 Stat Metric Cards -->
+        <!-- 4 Stat Metric Cards (Editorial Heritage Layout with Thin Bottom Progress Bar) -->
         <HBox spacing="16">
             <!-- Total Koleksi -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="TOTAL KOLEKSI" styleClass="stat-label" HBox.hgrow="ALWAYS" />
-                    <Label text="4 Kategori" styleClass="stat-card-badge" style="-fx-background-color: #EEF2FF; -fx-text-fill: #3B5BDB;" />
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="TOTAL KOLEKSI" minWidth="-Infinity" styleClass="stat-label" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="4 KATEGORI" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
                 <Label fx:id="lblTotalKoleksi" text="0" styleClass="stat-value" />
-                <Label text="Terdata dalam 4 kategori OOP" style="-fx-font-size: 11px; -fx-text-fill: #8F9CAE;" />
+                <Label text="Dalam 4 kategori OOP" styleClass="stat-sub" />
+                <ProgressBar fx:id="progressTotalStat" progress="1.0" maxWidth="Infinity" styleClass="stat-progress, stat-progress-gold" />
             </VBox>
 
             <!-- Prioritas Kritis -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="PRIORITAS KRITIS / TINGGI" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #991b1b;" />
-                    <Label text="Mendesak" styleClass="stat-card-badge" style="-fx-background-color: #FEF2F2; -fx-text-fill: #DC2626;" />
+            <VBox styleClass="stat-card, stat-card-critical" HBox.hgrow="ALWAYS" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="6">
+                    <FontIcon iconLiteral="fth-alert-triangle" iconSize="12" iconColor="#5c6473" />
+                    <Label text="KRITIS / TINGGI" minWidth="-Infinity" styleClass="stat-label" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="MENDESAK" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
-                <Label fx:id="lblPrioritasKritis" text="0" styleClass="stat-value" style="-fx-text-fill: #DC2626;" />
-                <Label text="Perlu tindakan segera" style="-fx-font-size: 11px; -fx-text-fill: #B91C1C;" />
+                <Label fx:id="lblPrioritasKritis" text="0" styleClass="stat-value" style="-fx-text-fill: #b9382c;" />
+                <Label text="Perlu tindakan segera" styleClass="stat-sub" />
+                <ProgressBar fx:id="progressKritisStat" progress="0.98" maxWidth="Infinity" styleClass="stat-progress, stat-progress-red" />
             </VBox>
 
             <!-- Jadwal Terlambat -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="JADWAL TERLAMBAT" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #9a3412;" />
-                    <Label text="Overdue" styleClass="stat-card-badge" style="-fx-background-color: #FFFBEB; -fx-text-fill: #D97706;" />
+            <VBox styleClass="stat-card, stat-card-warning" HBox.hgrow="ALWAYS" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="JADWAL TERLAMBAT" minWidth="-Infinity" styleClass="stat-label" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="OVERDUE" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
-                <Label fx:id="lblJadwalTerlambat" text="0" styleClass="stat-value" style="-fx-text-fill: #D97706;" />
-                <Label text="Melewati batas tanggal" style="-fx-font-size: 11px; -fx-text-fill: #EA580C;" />
+                <Label fx:id="lblJadwalTerlambat" text="0" styleClass="stat-value" style="-fx-text-fill: #b87314;" />
+                <Label text="Melewati batas tanggal" styleClass="stat-sub" />
+                <ProgressBar fx:id="progressTerlambatStat" progress="0.06" maxWidth="Infinity" styleClass="stat-progress, stat-progress-ochre" />
             </VBox>
 
             <!-- Kondisi Prima -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="KONDISI BAIK / PRIMA" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #166534;" />
-                    <Label text="Stabil" styleClass="stat-card-badge" style="-fx-background-color: #F0FDF4; -fx-text-fill: #16A34A;" />
+            <VBox styleClass="stat-card, stat-card-stable" HBox.hgrow="ALWAYS" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="KONDISI BAIK" minWidth="-Infinity" styleClass="stat-label" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="STABIL" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
-                <Label fx:id="lblKondisiBaik" text="0" styleClass="stat-value" style="-fx-text-fill: #16A34A;" />
-                <Label text="Stabil dalam vitrin/galeri" style="-fx-font-size: 11px; -fx-text-fill: #15803d;" />
+                <Label fx:id="lblKondisiBaik" text="0" styleClass="stat-value" style="-fx-text-fill: #2f7a53;" />
+                <Label text="Stabil di vitrin/galeri" styleClass="stat-sub" />
+                <ProgressBar fx:id="progressBaikStat" progress="0.84" maxWidth="Infinity" styleClass="stat-progress, stat-progress-green" />
             </VBox>
         </HBox>
 
@@ -140,12 +126,12 @@
                 <VBox fx:id="boxFeaturedSchedule" styleClass="agenda-featured-card" spacing="8">
                     <HBox alignment="CENTER_LEFT">
                         <Label fx:id="lblFeaturedStatus" text="JADWAL TERDEKAT"
-                               style="-fx-background-color: rgba(255,255,255,0.25); -fx-text-fill: #ffffff; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3px 8px; -fx-background-radius: 10px;" />
+                               style="-fx-background-color: rgba(201, 162, 75, 0.25); -fx-text-fill: #faf8f5; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3px 8px; -fx-background-radius: 10px;" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Label fx:id="lblFeaturedTanggal" text="20 Okt 2026" style="-fx-text-fill: #dbeafe; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                        <Label fx:id="lblFeaturedTanggal" text="20 Okt 2026" style="-fx-text-fill: #e5c97e; -fx-font-size: 11px; -fx-font-weight: bold;" />
                     </HBox>
-                    <Label fx:id="lblFeaturedKegiatan" text="Pembersihan Jamur &amp; Konsolidasi" style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 14px;" wrapText="true" />
-                    <Label fx:id="lblFeaturedKoleksi" text="Koleksi Target: Kitab Kuno Pegon" style="-fx-text-fill: #c8dcee; -fx-font-size: 12px;" wrapText="true" />
+                    <Label fx:id="lblFeaturedKegiatan" text="Pembersihan Jamur &amp; Konsolidasi" style="-fx-text-fill: #faf8f5; -fx-font-weight: bold; -fx-font-size: 14px;" wrapText="true" />
+                    <Label fx:id="lblFeaturedKoleksi" text="Koleksi Target: Kitab Kuno Pegon" style="-fx-text-fill: #d8dee9; -fx-font-size: 12px;" wrapText="true" />
                 </VBox>
 
                 <!-- Upcoming List -->
@@ -165,8 +151,8 @@
                     <!-- Naskah Kuno -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="Naskah Kuno" style="-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblNaskahCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #174C78;" />
+                            <Label text="Naskah Kuno" style="-fx-text-fill: #1a2744; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblNaskahCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1a2744;" />
                         </HBox>
                         <ProgressBar fx:id="progressNaskah" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-blue" />
                     </VBox>
@@ -174,8 +160,8 @@
                     <!-- Lukisan -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="Lukisan Tradisional/Modern" style="-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblLukisanCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #174C78;" />
+                            <Label text="Lukisan Tradisional/Modern" style="-fx-text-fill: #1a2744; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblLukisanCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1a2744;" />
                         </HBox>
                         <ProgressBar fx:id="progressLukisan" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-blue" />
                     </VBox>
@@ -183,8 +169,8 @@
                     <!-- Artefak -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="Artefak &amp; Senjata Sejarah" style="-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblArtefakCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #174C78;" />
+                            <Label text="Artefak &amp; Senjata Sejarah" style="-fx-text-fill: #1a2744; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblArtefakCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1a2744;" />
                         </HBox>
                         <ProgressBar fx:id="progressArtefak" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-blue" />
                     </VBox>
@@ -192,8 +178,8 @@
                     <!-- Fosil -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="Fosil &amp; Paleontologi" style="-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblFosilCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #174C78;" />
+                            <Label text="Fosil &amp; Paleontologi" style="-fx-text-fill: #1a2744; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblFosilCount" text="0 item (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1a2744;" />
                         </HBox>
                         <ProgressBar fx:id="progressFosil" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-blue" />
                     </VBox>
@@ -207,8 +193,8 @@
                     <!-- Baik -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="● Kondisi Baik" style="-fx-text-fill: #16a34a; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblDetilBaik" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #16a34a;" />
+                            <Label text="● Kondisi Baik" style="-fx-text-fill: #15803d; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblDetilBaik" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #15803d;" />
                         </HBox>
                         <ProgressBar fx:id="progressBaik" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-green" />
                     </VBox>
@@ -216,8 +202,8 @@
                     <!-- Cukup -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="● Kondisi Cukup" style="-fx-text-fill: #174C78; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblDetilCukup" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #174C78;" />
+                            <Label text="● Kondisi Cukup" style="-fx-text-fill: #1a2744; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblDetilCukup" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1a2744;" />
                         </HBox>
                         <ProgressBar fx:id="progressCukup" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-blue" />
                     </VBox>
@@ -225,8 +211,8 @@
                     <!-- Rusak Ringan -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="● Rusak Ringan" style="-fx-text-fill: #d97706; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblDetilRingan" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #d97706;" />
+                            <Label text="● Rusak Ringan" style="-fx-text-fill: #a15c07; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblDetilRingan" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #a15c07;" />
                         </HBox>
                         <ProgressBar fx:id="progressRingan" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-amber" />
                     </VBox>
@@ -234,8 +220,8 @@
                     <!-- Rusak Berat -->
                     <VBox spacing="4">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="● Rusak Berat" style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                            <Label fx:id="lblDetilBerat" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #dc2626;" />
+                            <Label text="● Rusak Berat" style="-fx-text-fill: #b91c1c; -fx-font-size: 12px; -fx-font-weight: 600;" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblDetilBerat" text="0 (0%)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #b91c1c;" />
                         </HBox>
                         <ProgressBar fx:id="progressBerat" progress="0.0" maxWidth="Infinity" styleClass="metric-progress-bar, progress-bar-red" />
                     </VBox>

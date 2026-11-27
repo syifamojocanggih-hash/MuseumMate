@@ -1,8 +1,10 @@
 package com.museummate;
 
+import atlantafx.base.theme.PrimerLight;
 import com.museummate.model.Pengguna;
 import com.museummate.model.PeranPengguna;
 import com.museummate.util.SessionManager;
+import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -32,6 +34,8 @@ public class UiSnapshotTest {
             latch.countDown();
         }
         latch.await(5, TimeUnit.SECONDS);
+
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
         Pengguna admin = new Pengguna("admin", "hash", "Ahmad Syifa", PeranPengguna.ADMIN, "SEMUA", true);
         admin.setIdPengguna(1);

@@ -19,7 +19,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 
@@ -185,7 +187,8 @@ public class LoginController {
             txtPasswordPlain.setManaged(true);
             txtPasswordPlain.requestFocus();
             txtPasswordPlain.positionCaret(txtPasswordPlain.getText().length());
-            btnTogglePassword.setText("🙈");
+            btnTogglePassword.setText("");
+            btnTogglePassword.setGraphic(createEyeIcon("fth-eye-off"));
         } else {
             txtPasswordPlain.setVisible(false);
             txtPasswordPlain.setManaged(false);
@@ -193,8 +196,16 @@ public class LoginController {
             txtPassword.setManaged(true);
             txtPassword.requestFocus();
             txtPassword.positionCaret(txtPassword.getText().length());
-            btnTogglePassword.setText("👁");
+            btnTogglePassword.setText("");
+            btnTogglePassword.setGraphic(createEyeIcon("fth-eye"));
         }
+    }
+
+    private FontIcon createEyeIcon(String iconLiteral) {
+        FontIcon icon = new FontIcon(iconLiteral);
+        icon.setIconSize(15);
+        icon.setIconColor(Color.web("#64748b"));
+        return icon;
     }
 
     @FXML

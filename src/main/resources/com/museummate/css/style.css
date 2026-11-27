@@ -10,10 +10,9 @@
 
 /* Fallback definitions for runtime engines with strict @import restrictions */
 .root {
-    -fx-font-family: "Segoe UI Variable", "Segoe UI", "Inter", -apple-system, sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #f8fafc;
-    -fx-text-fill: #0f172a;
+    -fx-background-color: #faf8f5;
+    -fx-text-fill: #1a2744;
 }
 
 /* ==========================================================================
@@ -34,23 +33,23 @@
 }
 
 .login-brand-title {
-    -fx-font-family: "Segoe UI Variable", "Segoe UI", "Inter", sans-serif;
+    -fx-font-family: "Playfair Display", "Fraunces", "Georgia", serif;
     -fx-font-size: 28px;
     -fx-font-weight: 900;
-    -fx-text-fill: #3b5bdb;
+    -fx-text-fill: #1a2744;
 }
 
 .login-brand-sub {
     -fx-font-size: 13px;
-    -fx-text-fill: #475569;
+    -fx-text-fill: #5c6473;
     -fx-font-weight: 600;
 }
 
 .login-brand-tag {
     -fx-font-size: 11px;
-    -fx-text-fill: #3b5bdb;
+    -fx-text-fill: #8c6a1f;
     -fx-font-weight: bold;
-    -fx-background-color: #eef2ff;
+    -fx-background-color: #f3efe6;
     -fx-padding: 3px 8px;
     -fx-background-radius: 6px;
 }
@@ -125,23 +124,23 @@
 }
 
 .login-submit-btn {
-    -fx-background-color: #3b5bdb;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: #1a2744;
+    -fx-text-fill: #faf8f5;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 12px 20px;
     -fx-background-radius: 10px;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(three-pass-box, rgba(59, 91, 219, 0.35), 10, 0, 0, 2);
+    -fx-effect: dropshadow(three-pass-box, rgba(26, 39, 68, 0.30), 10, 0, 0, 2);
 }
 
 .login-submit-btn:hover {
-    -fx-background-color: #3451c7;
-    -fx-effect: dropshadow(three-pass-box, rgba(52, 81, 199, 0.45), 14, 0, 0, 3);
+    -fx-background-color: #24345a;
+    -fx-effect: dropshadow(three-pass-box, rgba(26, 39, 68, 0.40), 14, 0, 0, 3);
 }
 
 .login-submit-btn:pressed {
-    -fx-background-color: #2b42a8;
+    -fx-background-color: #111a2e;
 }
 
 .login-demo-btn {

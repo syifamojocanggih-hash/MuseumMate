@@ -1,5 +1,6 @@
 package com.museummate;
 
+import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,6 +16,7 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/museummate/view/login.fxml"));
             Parent root = loader.load();

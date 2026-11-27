@@ -26,6 +26,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -118,32 +119,34 @@ public class MainLayoutController {
         try {
             int notifCount = jadwalService.getJumlahNotifikasiAktif();
             if (notifCount > 0) {
-                btnNavNotifikasi.setText("🔔  Notifikasi Jadwal (" + notifCount + ")");
+                btnNavNotifikasi.setText("Notifikasi Jadwal (" + notifCount + ")");
                 if (btnTopNotifikasi != null) {
                     btnTopNotifikasi.setGraphic(createBellWithBadge(notifCount));
                 }
             } else {
-                btnNavNotifikasi.setText("🔔  Notifikasi Jadwal");
+                btnNavNotifikasi.setText("Notifikasi Jadwal");
                 if (btnTopNotifikasi != null) {
-                    Label bell = new Label("🔔");
-                    bell.setStyle("-fx-font-size: 16px; -fx-text-fill: #334155;");
-                    btnTopNotifikasi.setGraphic(bell);
+                    btnTopNotifikasi.setGraphic(createBellIcon());
                 }
             }
         } catch (Exception e) {
-            btnNavNotifikasi.setText("🔔  Notifikasi Jadwal");
+            btnNavNotifikasi.setText("Notifikasi Jadwal");
             if (btnTopNotifikasi != null) {
-                Label bell = new Label("🔔");
-                bell.setStyle("-fx-font-size: 16px; -fx-text-fill: #334155;");
-                btnTopNotifikasi.setGraphic(bell);
+                btnTopNotifikasi.setGraphic(createBellIcon());
             }
         }
     }
 
+    private FontIcon createBellIcon() {
+        FontIcon bell = new FontIcon("fth-bell");
+        bell.setIconSize(17);
+        bell.setIconColor(Color.web("#334155"));
+        return bell;
+    }
+
     private Node createBellWithBadge(int count) {
         StackPane stack = new StackPane();
-        Label bell = new Label("🔔");
-        bell.setStyle("-fx-font-size: 16px; -fx-text-fill: #334155;");
+        FontIcon bell = createBellIcon();
 
         Label badge = new Label(count > 99 ? "99+" : String.valueOf(count));
         badge.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold; -fx-padding: 1px 4px; -fx-background-radius: 8px;");

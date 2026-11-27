@@ -81,6 +81,11 @@ public class DashboardController {
     @FXML private Label lblJadwalTerlambat;
     @FXML private Label lblKondisiBaik;
 
+    @FXML private ProgressBar progressTotalStat;
+    @FXML private ProgressBar progressKritisStat;
+    @FXML private ProgressBar progressTerlambatStat;
+    @FXML private ProgressBar progressBaikStat;
+
     @FXML private Label lblNaskahCount;
     @FXML private Label lblLukisanCount;
     @FXML private Label lblArtefakCount;
@@ -201,15 +206,24 @@ public class DashboardController {
             int kritis = stats.jumlahPrioritasMendesak();
             KategoriKoleksi spec = SessionManager.getInstance().getKategoriSpesialisasi();
 
+            if (lblHeroGreetingTitle != null) {
+                if (spec != null) {
+                    lblHeroGreetingTitle.setText("Bidang Kurasi " + spec.getLabel());
+                } else if (terlambat > 0 || kritis > 0) {
+                    lblHeroGreetingTitle.setText("Perlu perhatian segera");
+                } else {
+                    lblHeroGreetingTitle.setText("Status preservasi stabil");
+                }
+            }
+
             if (lblHeroGreetingSub != null) {
                 if (spec != null) {
-                    lblHeroGreetingSub.setText("Dashboard Khusus Konservator " + spec.getLabel() + ": Terdata " + stats.totalKoleksi() +
-                            " koleksi dalam lingkup tanggung jawab kurasi Anda. " +
-                            (terlambat > 0 ? "Terdapat " + terlambat + " jadwal perawatan perlu tindakan!" : "Seluruh jadwal perawatan aman."));
+                    lblHeroGreetingSub.setText(stats.totalKoleksi() + " koleksi terdata · " +
+                            (terlambat > 0 ? terlambat + " jadwal perlu tindakan" : "Seluruh jadwal perawatan aman"));
                 } else if (terlambat > 0 || kritis > 0) {
-                    lblHeroGreetingSub.setText("Terdapat " + terlambat + " jadwal perawatan terlambat dan " + kritis + " koleksi berstatus prioritas kritis atau tinggi. Segera lakukan penanganan preservasi.");
+                    lblHeroGreetingSub.setText(terlambat + " jadwal terlambat · " + kritis + " koleksi berprioritas kritis atau tinggi");
                 } else {
-                    lblHeroGreetingSub.setText("Semua koleksi dan jadwal perawatan dalam pemantauan stabil. Pertahankan standar preservasi koleksi museum.");
+                    lblHeroGreetingSub.setText("Seluruh koleksi dan jadwal perawatan dalam pemantauan stabil");
                 }
             }
 
@@ -223,6 +237,10 @@ public class DashboardController {
 
             // Kategori Breakdown with Progress Bars
             int total = stats.totalKoleksi() > 0 ? stats.totalKoleksi() : 1;
+            if (progressTotalStat != null) progressTotalStat.setProgress(stats.totalKoleksi() > 0 ? 1.0 : 0.0);
+            if (progressKritisStat != null) progressKritisStat.setProgress(Math.min(1.0, (double) kritis / total));
+            if (progressTerlambatStat != null) progressTerlambatStat.setProgress(terlambat > 0 ? Math.max(0.06, Math.min(1.0, (double) terlambat / 20.0)) : 0.0);
+            if (progressBaikStat != null) progressBaikStat.setProgress(Math.min(1.0, (double) baik / total));
             int naskah = stats.perKategori().getOrDefault(KategoriKoleksi.NASKAH, 0);
             int lukisan = stats.perKategori().getOrDefault(KategoriKoleksi.LUKISAN, 0);
             int artefak = stats.perKategori().getOrDefault(KategoriKoleksi.ARTEFAK, 0);
@@ -395,7 +413,7 @@ public class DashboardController {
             topRow.setAlignment(Pos.CENTER_LEFT);
 
             Label lblTgl = new Label(j.getTanggalRencana() != null ? DateUtil.formatIndonesian(j.getTanggalRencana()) : "-");
-            lblTgl.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #174C78;");
+            lblTgl.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #1a2744;");
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, Priority.ALWAYS);

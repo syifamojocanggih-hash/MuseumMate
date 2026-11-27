@@ -28,6 +28,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.File;
 import java.io.IOException;
@@ -103,8 +104,11 @@ public class PemeriksaanController {
 
         colFotoBukti.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFotoKondisi()));
         colFotoBukti.setCellFactory(col -> new TableCell<>() {
-            private final Button btnLihat = new Button("📷 Bukti");
+            private final Button btnLihat = new Button("Bukti");
             {
+                FontIcon camIcon = new FontIcon("fth-camera");
+                camIcon.setIconSize(12);
+                btnLihat.setGraphic(camIcon);
                 btnLihat.getStyleClass().add("btn-secondary");
                 btnLihat.setStyle("-fx-font-size: 11px; -fx-padding: 3px 8px; -fx-cursor: hand;");
             }

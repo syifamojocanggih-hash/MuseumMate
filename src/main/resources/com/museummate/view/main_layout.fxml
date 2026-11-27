@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.museummate.controller.MainLayoutController"
@@ -20,44 +21,62 @@
 
             <!-- Nav Links (Sesuai Diagram & Deskripsi Use Case) -->
             <!-- UC-10: Dashboard Ringkasan (Admin & Konservator) -->
-            <Button fx:id="btnNavDashboard" text="📊  Dashboard Ringkasan" onAction="#showDashboard"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavDashboard" text="Dashboard Ringkasan" onAction="#showDashboard"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-grid" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-02 / UC-03: Data Koleksi (Admin & Konservator) -->
-            <Button fx:id="btnNavKoleksi" text="🏛️  Data Koleksi" onAction="#showKoleksi"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavKoleksi" text="Data Koleksi" onAction="#showKoleksi"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-archive" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-08: Prioritas Perawatan (Admin & Konservator) -->
-            <Button fx:id="btnNavPrioritas" text="⚡  Prioritas Perawatan" onAction="#showPrioritas"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavPrioritas" text="Prioritas Perawatan" onAction="#showPrioritas"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-zap" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-06 & UC-07: Catat & Riwayat Pemeriksaan (HANYA KONSERVATOR) -->
-            <Button fx:id="btnNavPemeriksaan" text="📋  Catat Pemeriksaan" onAction="#showPemeriksaan"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavPemeriksaan" text="Catat Pemeriksaan" onAction="#showPemeriksaan"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-clipboard" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-04: Kelola Jadwal Perawatan (HANYA ADMIN) -->
-            <Button fx:id="btnNavJadwal" text="📅  Jadwal Perawatan" onAction="#showJadwal"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavJadwal" text="Jadwal Perawatan" onAction="#showJadwal"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-calendar" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-11: Notifikasi Jadwal (Admin & Konservator) -->
-            <Button fx:id="btnNavNotifikasi" text="🔔  Notifikasi Jadwal" onAction="#showNotifikasi"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavNotifikasi" text="Notifikasi Jadwal" onAction="#showNotifikasi"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-bell" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-13: Log Audit (HANYA ADMIN) -->
-            <Button fx:id="btnNavLogAudit" text="📜  Log Audit" onAction="#showLogAudit"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavLogAudit" text="Log Audit" onAction="#showLogAudit"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-shield" iconSize="15" /></graphic>
+            </Button>
 
             <!-- UC-05: Kelola Akun (HANYA ADMIN) -->
-            <Button fx:id="btnNavPengguna" text="👥  Kelola Akun" onAction="#showPengguna"
-                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="btnNavPengguna" text="Kelola Akun" onAction="#showPengguna"
+                    maxWidth="Infinity" styleClass="nav-button">
+                <graphic><FontIcon iconLiteral="fth-users" iconSize="15" /></graphic>
+            </Button>
 
             <!-- Spacer -->
             <Region VBox.vgrow="ALWAYS" />
 
             <Separator style="-fx-padding: 6px 0; -fx-opacity: 0.2;" />
 
-            <Button text="🚪  Keluar (Logout)" onAction="#handleLogout"
-                    maxWidth="Infinity" styleClass="nav-button" style="-fx-text-fill: #f87171;" />
+            <Button text="Keluar (Logout)" onAction="#handleLogout"
+                    maxWidth="Infinity" styleClass="nav-button, nav-button-logout">
+                <graphic><FontIcon iconLiteral="fth-log-out" iconSize="15" /></graphic>
+            </Button>
         </VBox>
     </left>
 
@@ -68,7 +87,7 @@
             <HBox styleClass="top-navbar" alignment="CENTER_LEFT" spacing="16">
                 <!-- Search Box (Left Aligned with responsive bounds) -->
                 <HBox styleClass="search-box" alignment="CENTER_LEFT" spacing="8" prefWidth="360.0" maxWidth="420.0" minWidth="220.0">
-                    <Label text="🔍" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;" />
+                    <FontIcon iconLiteral="fth-search" iconSize="14" iconColor="#94a3b8" />
                     <TextField fx:id="txtGlobalSearch" promptText="Cari koleksi, nomor registrasi..."
                                styleClass="search-input" HBox.hgrow="ALWAYS" onAction="#handleGlobalSearch" />
                 </HBox>
@@ -81,7 +100,7 @@
                     <Label fx:id="lblTanggalHariIni" text="Senin, 16 November 2026" styleClass="header-date-badge" />
                     <Button fx:id="btnTopNotifikasi" onAction="#handleTopNotifikasiClick" styleClass="header-notif-btn">
                         <graphic>
-                            <Label text="🔔" style="-fx-font-size: 16px; -fx-text-fill: #334155;" />
+                            <FontIcon iconLiteral="fth-bell" iconSize="17" iconColor="#334155" />
                         </graphic>
                         <tooltip>
                             <Tooltip text="Notifikasi Jadwal Perawatan" />

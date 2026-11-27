@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.museummate.controller.NotifikasiController"
@@ -15,27 +16,47 @@
             <Label text="Peringatan dini jadwal konservasi yang telah melewati tanggal rencana atau akan jatuh tempo dalam 7 hari ke depan."
                    styleClass="page-subtitle" />
         </VBox>
-        <Button text="🔄 Segarkan Notifikasi" onAction="#handleRefresh" styleClass="btn-secondary" />
+        <Button text="Segarkan Notifikasi" onAction="#handleRefresh" styleClass="btn-secondary">
+            <graphic><FontIcon iconLiteral="fth-refresh-cw" iconSize="13" /></graphic>
+        </Button>
     </HBox>
 
     <!-- Stat Notification Summary Cards -->
     <HBox spacing="16">
-        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
-            <Label text="TOTAL NOTIFIKASI AKTIF" styleClass="stat-label" />
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="8">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <StackPane styleClass="stat-icon-pill" style="-fx-background-color: #f3efe6;">
+                    <FontIcon iconLiteral="fth-bell" iconSize="14" iconColor="#8c6a1f" />
+                </StackPane>
+                <Label text="TOTAL NOTIFIKASI AKTIF" styleClass="stat-label" HBox.hgrow="ALWAYS" />
+                <Label text="Aktif" styleClass="stat-card-badge" style="-fx-background-color: #f3efe6; -fx-text-fill: #8c6a1f;" />
+            </HBox>
             <Label fx:id="lblTotalNotifikasi" text="0" styleClass="stat-value" />
-            <Label text="Jadwal yang memerlukan tindak lanjut segera" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+            <Label text="Jadwal yang memerlukan tindak lanjut segera" style="-fx-font-size: 11px; -fx-text-fill: #5c6473;" />
         </VBox>
 
-        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4" style="-fx-border-color: #fca5a5;">
-            <Label text="LEWAT JATUH TEMPO (OVERDUE)" styleClass="stat-label" style="-fx-text-fill: #991b1b;" />
-            <Label fx:id="lblTerlambatCount" text="0" styleClass="stat-value" style="-fx-text-fill: #dc2626;" />
-            <Label text="Telah melewati tanggal rencana belum selesai" style="-fx-font-size: 11px; -fx-text-fill: #b91c1c;" />
+        <VBox styleClass="stat-card, stat-card-critical" HBox.hgrow="ALWAYS" spacing="8">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <StackPane styleClass="stat-icon-pill" style="-fx-background-color: #fdf0f0;">
+                    <FontIcon iconLiteral="fth-alert-octagon" iconSize="14" iconColor="#b91c1c" />
+                </StackPane>
+                <Label text="LEWAT JATUH TEMPO (OVERDUE)" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #991b1b;" />
+                <Label text="Terlambat" styleClass="stat-card-badge" style="-fx-background-color: #fdf0f0; -fx-text-fill: #b91c1c;" />
+            </HBox>
+            <Label fx:id="lblTerlambatCount" text="0" styleClass="stat-value" style="-fx-text-fill: #b91c1c;" />
+            <Label text="Telah melewati tanggal rencana belum selesai" style="-fx-font-size: 11px; -fx-text-fill: #991b1b;" />
         </VBox>
 
-        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4" style="-fx-border-color: #fde68a;">
-            <Label text="JATUH TEMPO 7 HARI KE DEPAN" styleClass="stat-label" style="-fx-text-fill: #92400e;" />
-            <Label fx:id="lblMendatangCount" text="0" styleClass="stat-value" style="-fx-text-fill: #d97706;" />
-            <Label text="Persiapan material &amp; tim konservasi laboratorium" style="-fx-font-size: 11px; -fx-text-fill: #b45309;" />
+        <VBox styleClass="stat-card, stat-card-warning" HBox.hgrow="ALWAYS" spacing="8">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <StackPane styleClass="stat-icon-pill" style="-fx-background-color: #fdf6e7;">
+                    <FontIcon iconLiteral="fth-clock" iconSize="14" iconColor="#a15c07" />
+                </StackPane>
+                <Label text="JATUH TEMPO 7 HARI KE DEPAN" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #92400e;" />
+                <Label text="Mendatang" styleClass="stat-card-badge" style="-fx-background-color: #fdf6e7; -fx-text-fill: #a15c07;" />
+            </HBox>
+            <Label fx:id="lblMendatangCount" text="0" styleClass="stat-value" style="-fx-text-fill: #a15c07;" />
+            <Label text="Persiapan material &amp; tim konservasi laboratorium" style="-fx-font-size: 11px; -fx-text-fill: #92400e;" />
         </VBox>
     </HBox>
 
@@ -44,7 +65,9 @@
         <HBox alignment="CENTER_LEFT" spacing="12">
             <Label text="Daftar Peringatan Jadwal Perawatan" styleClass="card-title" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnTandaiSelesai" text="✅ Tandai Selesai" onAction="#handleTandaiSelesai" styleClass="btn-secondary" />
+            <Button fx:id="btnTandaiSelesai" text="Tandai Selesai" onAction="#handleTandaiSelesai" styleClass="btn-secondary">
+                <graphic><FontIcon iconLiteral="fth-check-circle" iconSize="13" /></graphic>
+            </Button>
         </HBox>
 
         <TableView fx:id="tableNotifikasi" VBox.vgrow="ALWAYS">

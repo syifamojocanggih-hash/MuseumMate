@@ -4,6 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.museummate.controller.LoginController"
@@ -88,13 +89,17 @@
                     <!-- Role Switcher Tabs (Admin vs Konservator) -->
                     <VBox spacing="8" maxWidth="Infinity">
                         <Label text="Pilih Peran Pengguna:" styleClass="login-field-label" />
-                        <HBox spacing="8" maxWidth="Infinity" style="-fx-background-color: #f1f5f9; -fx-padding: 4px; -fx-background-radius: 10px;">
-                            <Button fx:id="btnRoleAdmin" text="🛡️  Administrator" onAction="#handleSelectRoleAdmin"
+                        <HBox spacing="8" maxWidth="Infinity" style="-fx-background-color: #f4f0e8; -fx-padding: 4px; -fx-background-radius: 10px;">
+                            <Button fx:id="btnRoleAdmin" text="Administrator" onAction="#handleSelectRoleAdmin"
                                     HBox.hgrow="ALWAYS" maxWidth="Infinity"
-                                    style="-fx-background-color: #3b5bdb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand;" />
-                            <Button fx:id="btnRoleKonservator" text="🔬  Konservator Museum" onAction="#handleSelectRoleKonservator"
+                                    style="-fx-background-color: #1a2744; -fx-text-fill: #faf8f5; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-graphic-text-gap: 7px;">
+                                <graphic><FontIcon iconLiteral="fth-shield" iconSize="14" iconColor="#c9a24b" /></graphic>
+                            </Button>
+                            <Button fx:id="btnRoleKonservator" text="Konservator Museum" onAction="#handleSelectRoleKonservator"
                                     HBox.hgrow="ALWAYS" maxWidth="Infinity"
-                                    style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand;" />
+                                    style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-graphic-text-gap: 7px;">
+                                <graphic><FontIcon iconLiteral="fth-award" iconSize="14" iconColor="#64748b" /></graphic>
+                            </Button>
                         </HBox>
                     </VBox>
 
@@ -113,7 +118,7 @@
                     <VBox spacing="6" maxWidth="Infinity">
                         <Label text="Username" styleClass="login-field-label" />
                         <HBox fx:id="boxUsername" styleClass="login-input-box" spacing="8">
-                            <Label text="👤" styleClass="login-input-icon" />
+                            <FontIcon iconLiteral="fth-user" iconSize="15" iconColor="#94a3b8" />
                             <TextField fx:id="txtUsername" promptText="Masukkan username"
                                        HBox.hgrow="ALWAYS" styleClass="login-text-field" />
                         </HBox>
@@ -125,7 +130,7 @@
                             <Label text="Kata Sandi (Password)" styleClass="login-field-label" />
                         </HBox>
                         <HBox fx:id="boxPassword" styleClass="login-input-box" spacing="8">
-                            <Label text="🔒" styleClass="login-input-icon" />
+                            <FontIcon iconLiteral="fth-lock" iconSize="15" iconColor="#94a3b8" />
                             <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
                                 <PasswordField fx:id="txtPassword" promptText="Masukkan kata sandi"
                                                maxWidth="Infinity" styleClass="login-text-field" />
@@ -133,8 +138,10 @@
                                            visible="false" managed="false"
                                            maxWidth="Infinity" styleClass="login-text-field" />
                             </StackPane>
-                            <Button fx:id="btnTogglePassword" text="👁" onAction="#togglePasswordVisibility"
-                                    styleClass="login-eye-btn" focusTraversable="false" />
+                            <Button fx:id="btnTogglePassword" onAction="#togglePasswordVisibility"
+                                    styleClass="login-eye-btn" focusTraversable="false">
+                                <graphic><FontIcon iconLiteral="fth-eye" iconSize="15" iconColor="#64748b" /></graphic>
+                            </Button>
                         </HBox>
                     </VBox>
 

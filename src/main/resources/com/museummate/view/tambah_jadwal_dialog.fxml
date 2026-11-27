@@ -19,7 +19,7 @@
     <VBox spacing="12">
         <VBox spacing="4">
             <Label text="Pilih Benda Koleksi *" styleClass="form-label" />
-            <TextField fx:id="txtCariKoleksi" promptText="🔍 Ketik kode / nama koleksi untuk memfilter..." />
+            <TextField fx:id="txtCariKoleksi" promptText="Ketik kode / nama koleksi untuk memfilter..." />
             <ComboBox fx:id="cmbKoleksi" maxWidth="Infinity" promptText="-- Pilih Koleksi --" />
         </VBox>
 

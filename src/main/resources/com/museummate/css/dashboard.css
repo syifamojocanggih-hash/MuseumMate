@@ -1,76 +1,160 @@
 /* ==========================================================================
-   MuseumMate Dashboard Specific Components (Modern Vibrant SaaS Blue Theme)
+   MuseumMate Dashboard Specific Components
+   Theme: Heritage & Museum Conservation (Editorial + Modern Dashboard)
    ========================================================================== */
 
-/* Hero Banner Container */
-.hero-card-carousel {
-    -fx-background-color: linear-gradient(to right, #3B5BDB, #4C6EF5);
-    -fx-background-radius: 16px;
-    -fx-border-color: rgba(255, 255, 255, 0.20);
-    -fx-border-radius: 16px;
+/* Compact Single-Row Welcome Banner */
+.hero-banner-compact {
+    -fx-background-color: #1a2744;
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(201, 162, 75, 0.45);
+    -fx-border-radius: 14px;
     -fx-border-width: 1px;
-    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.22), 16, 0, 0, 6);
-    -fx-padding: 22px 28px;
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.14), 12, 0, 0, 4);
+    -fx-padding: 14px 22px;
 }
 
-.hero-card-carousel .hero-greeting-title {
-    -fx-font-size: 21px;
-    -fx-font-weight: 800;
-    -fx-text-fill: #ffffff;
-}
-
-.hero-card-carousel .hero-greeting-sub {
-    -fx-font-size: 13px;
-    -fx-text-fill: #e0e7ff;
-    -fx-line-spacing: 2px;
-}
-
-.hero-btn-glass {
-    -fx-background-color: rgba(255, 255, 255, 0.18);
-    -fx-text-fill: #ffffff;
+.hero-banner-compact .hero-greeting-title {
+    -fx-font-family: "Playfair Display", "Fraunces", "Georgia", serif;
+    -fx-font-size: 17px;
     -fx-font-weight: 700;
+    -fx-text-fill: #faf8f5;
+}
+
+.hero-banner-compact .hero-greeting-sub {
+    -fx-font-family: "Inter", "Satoshi", "Segoe UI Variable", "Segoe UI", sans-serif;
     -fx-font-size: 12.5px;
+    -fx-text-fill: #d8dee9;
+}
+
+.hero-banner-icon {
+    -fx-background-color: rgba(201, 162, 75, 0.18);
+    -fx-background-radius: 10px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-max-width: 38px;
+    -fx-max-height: 38px;
+    -fx-alignment: CENTER;
+}
+
+.hero-banner-icon .ikonli-font-icon {
+    -fx-icon-color: #c9a24b;
+}
+
+.hero-cta-gold {
+    -fx-font-family: "Inter", "Satoshi", "Segoe UI Variable", "Segoe UI", sans-serif;
+    -fx-background-color: #d4ad56;
+    -fx-text-fill: #1a2744;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
     -fx-padding: 9px 18px;
     -fx-background-radius: 10px;
-    -fx-border-color: rgba(255, 255, 255, 0.35);
-    -fx-border-radius: 10px;
-    -fx-border-width: 1px;
     -fx-cursor: hand;
 }
 
-.hero-btn-glass:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.30);
+.hero-cta-gold:hover {
+    -fx-background-color: #e0bc6a;
 }
 
-/* Stat Cards */
+.hero-btn-link {
+    -fx-font-family: "Inter", "Satoshi", "Segoe UI Variable", "Segoe UI", sans-serif;
+    -fx-background-color: transparent;
+    -fx-text-fill: #faf8f5;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-padding: 9px 12px;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.hero-btn-link:hover {
+    -fx-background-color: rgba(250, 248, 245, 0.10);
+}
+
+/* Stat Cards: rounded-2xl (16px), soft shadow, thin left urgency border + bottom progress strip */
 .stat-card {
     -fx-background-color: #ffffff;
     -fx-background-radius: 16px;
-    -fx-border-color: #e8ecf4;
+    -fx-border-color: #e6e0d6 #e6e0d6 #e6e0d6 #a47e2b;
     -fx-border-radius: 16px;
-    -fx-border-width: 1px;
-    -fx-padding: 18px 22px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.035), 10, 0, 0, 2);
+    -fx-border-width: 1px 1px 1px 4px;
+    -fx-padding: 16px 20px;
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.06), 14, 0, 0, 4);
+}
+
+.stat-card-critical {
+    -fx-border-color: #e6e0d6 #e6e0d6 #e6e0d6 #b9382c;
+}
+
+.stat-card-warning {
+    -fx-border-color: #e6e0d6 #e6e0d6 #e6e0d6 #b87314;
+}
+
+.stat-card-stable {
+    -fx-border-color: #e6e0d6 #e6e0d6 #e6e0d6 #2f7a53;
 }
 
 .stat-label {
-    -fx-font-size: 11px;
+    -fx-font-size: 10.5px;
     -fx-font-weight: 700;
-    -fx-text-fill: #8f9cae;
+    -fx-text-fill: #5c6473;
+    -fx-letter-spacing: 0.6px;
+}
+
+.stat-tag {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #5c6473;
     -fx-letter-spacing: 0.5px;
 }
 
 .stat-value {
-    -fx-font-size: 28px;
-    -fx-font-weight: 900;
-    -fx-text-fill: #1e293b;
+    -fx-font-family: "Playfair Display", "Fraunces", "Georgia", serif;
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #a47e2b;
 }
 
-.stat-card-badge {
-    -fx-font-size: 10.5px;
-    -fx-font-weight: 800;
-    -fx-padding: 3px 8px;
-    -fx-background-radius: 6px;
+.stat-sub {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #5c6473;
+}
+
+.stat-progress {
+    -fx-pref-height: 4px;
+    -fx-min-height: 4px;
+    -fx-max-height: 4px;
+    -fx-background-radius: 3px;
+}
+
+.stat-progress .track {
+    -fx-background-color: #efebe3;
+    -fx-background-radius: 3px;
+}
+
+.stat-progress.stat-progress-gold .bar { -fx-background-color: #a47e2b; -fx-background-radius: 3px; }
+.stat-progress.stat-progress-red .bar { -fx-background-color: #b9382c; -fx-background-radius: 3px; }
+.stat-progress.stat-progress-ochre .bar { -fx-background-color: #b87314; -fx-background-radius: 3px; }
+.stat-progress.stat-progress-green .bar { -fx-background-color: #2f7a53; -fx-background-radius: 3px; }
+
+/* Agenda Konservasi Cards */
+.agenda-featured-card {
+    -fx-background-color: #1a2744;
+    -fx-background-radius: 12px;
+    -fx-border-color: rgba(201, 162, 75, 0.45);
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 14px 16px;
+}
+
+.agenda-item-card {
+    -fx-background-color: #faf8f5;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e6e0d6;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 14px;
 }
 
 /* Modern Progress Bars */
@@ -80,24 +164,37 @@
 }
 
 .progress-bar .track {
-    -fx-background-color: #f1f5f9;
+    -fx-background-color: #efebe3;
     -fx-background-radius: 4px;
 }
 
 .progress-bar .bar {
-    -fx-background-color: #3b5bdb;
+    -fx-background-color: #1a2744;
     -fx-background-radius: 4px;
 }
 
-/* Charts */
+.progress-bar-green .bar {
+    -fx-background-color: #5a7d65;
+}
+
+.progress-bar-amber .bar {
+    -fx-background-color: #c9963b;
+}
+
+.progress-bar-red .bar {
+    -fx-background-color: #b85c38;
+}
+
+/* Charts - Earthy Conservation Palette (Terracotta, Ochre, Sage Green, Charcoal) */
 .chart {
-    -fx-padding: 10px;
+    -fx-padding: 8px;
 }
 
 .chart-title {
+    -fx-font-family: "Playfair Display", "Fraunces", "Georgia", serif;
     -fx-font-size: 14px;
     -fx-font-weight: 700;
-    -fx-text-fill: #1e293b;
+    -fx-text-fill: #1a2744;
 }
 
 .chart-plot-background {
@@ -106,19 +203,35 @@
 
 .chart-vertical-grid-lines,
 .chart-horizontal-grid-lines {
-    -fx-stroke: #f1f5f9;
+    -fx-stroke: #efebe3;
     -fx-stroke-width: 1px;
 }
 
 .axis {
-    -fx-tick-label-fill: #8f9cae;
+    -fx-tick-label-fill: #5c6473;
     -fx-tick-label-font-size: 11px;
 }
 
 .axis:left {
-    -fx-border-color: transparent #e2e8f0 transparent transparent;
+    -fx-border-color: transparent #e6e0d6 transparent transparent;
 }
 
 .axis:bottom {
-    -fx-border-color: #e2e8f0 transparent transparent transparent;
+    -fx-border-color: #e6e0d6 transparent transparent transparent;
 }
+
+/* Series 0: Naskah Kuno -> Terracotta (#b85c38) */
+.default-color0.chart-series-line { -fx-stroke: #b85c38; -fx-stroke-width: 2.5px; }
+.default-color0.chart-line-symbol { -fx-background-color: #b85c38, #ffffff; }
+
+/* Series 1: Lukisan -> Ochre (#c9963b) */
+.default-color1.chart-series-line { -fx-stroke: #c9963b; -fx-stroke-width: 2.5px; }
+.default-color1.chart-line-symbol { -fx-background-color: #c9963b, #ffffff; }
+
+/* Series 2: Artefak -> Sage Green (#5a7d65) */
+.default-color2.chart-series-line { -fx-stroke: #5a7d65; -fx-stroke-width: 2.5px; }
+.default-color2.chart-line-symbol { -fx-background-color: #5a7d65, #ffffff; }
+
+/* Series 3: Fosil -> Charcoal (#3d4451) */
+.default-color3.chart-series-line { -fx-stroke: #3d4451; -fx-stroke-width: 2.5px; }
+.default-color3.chart-line-symbol { -fx-background-color: #3d4451, #ffffff; }

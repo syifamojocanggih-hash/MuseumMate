@@ -1,47 +1,50 @@
 /* ==========================================================================
-   MuseumMate Centralized Variables & Design Tokens (Modern SaaS Blue Theme)
+   MuseumMate Centralized Variables & Design Tokens
+   Theme: Heritage & Museum Conservation (Deep Navy + Brass Gold + Ivory)
+   WCAG AA Compliant Contrast Palette
    ========================================================================== */
 
 .root {
-    /* Brand Color Palette - Vibrant Royal SaaS Blue */
-    -color-primary: #3B5BDB;
-    -color-primary-hover: #364FC7;
-    -color-primary-light: #EEF2FF;
-    -color-primary-dark: #2B3A8C;
+    /* Brand Color Palette - Heritage Navy & Brass Gold */
+    -color-primary: #1a2744;
+    -color-primary-hover: #24345a;
+    -color-primary-light: #f3efe6;
+    -color-primary-dark: #111a2e;
+    -color-accent-gold: #c9a24b;
+    -color-accent-gold-dark: #8c6a1f;
 
-    /* Secondary & Surface Colors */
-    -color-bg-canvas: #F4F6FB;
-    -color-bg-card: #FFFFFF;
-    -color-bg-muted: #F8FAFC;
-    -color-border: #E8ECF4;
-    -color-border-subtle: #F1F5F9;
-    -color-border-hover: #CBD5E1;
+    /* Secondary & Surface Colors (Warm Ivory Canvas) */
+    -color-bg-canvas: #faf8f5;
+    -color-bg-card: #ffffff;
+    -color-bg-muted: #f4f0e8;
+    -color-border: #e6e0d6;
+    -color-border-subtle: #efebe3;
+    -color-border-hover: #d1c7b7;
 
-    /* Typography Hierarchy Colors */
-    -color-text-main: #1E293B;
-    -color-text-body: #334155;
-    -color-text-muted: #64748B;
-    -color-text-subtle: #8F9CAE;
+    /* Typography Hierarchy Colors (WCAG AA >= 4.5:1 on #faf8f5 / #ffffff) */
+    -color-text-main: #1a2744;
+    -color-text-body: #2c3545;
+    -color-text-muted: #5c6473;
+    -color-text-subtle: #646c7a;
 
-    /* Status & Urgency Badges */
-    -color-success: #16A34A;
-    -color-success-bg: #F0FDF4;
-    -color-success-border: #BBF7D0;
+    /* Status & Urgency Tokens (WCAG AA on tinted backgrounds) */
+    -color-success: #15803d;
+    -color-success-bg: #eef7f0;
+    -color-success-border: #b7dec2;
 
-    -color-warning: #D97706;
-    -color-warning-bg: #FFFBEB;
-    -color-warning-border: #FDE68A;
+    -color-warning: #a15c07;
+    -color-warning-bg: #fdf6e7;
+    -color-warning-border: #f0d399;
 
-    -color-danger: #DC2626;
-    -color-danger-bg: #FEF2F2;
-    -color-danger-border: #FECACA;
+    -color-danger: #b91c1c;
+    -color-danger-bg: #fdf0f0;
+    -color-danger-border: #f2bcbc;
 
-    -color-info: #3B5BDB;
-    -color-info-bg: #EEF2FF;
-    -color-info-border: #C7D2FE;
+    -color-info: #1a2744;
+    -color-info-bg: #f3efe6;
+    -color-info-border: #dec996;
 
-    /* Global Typography */
-    -fx-font-family: "Segoe UI Variable", "Segoe UI", "Inter", -apple-system, sans-serif;
+    /* Global Canvas & Text */
     -fx-font-size: 13px;
     -fx-background-color: -color-bg-canvas;
     -fx-text-fill: -color-text-main;

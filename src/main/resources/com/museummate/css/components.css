@@ -1,50 +1,58 @@
 /* ==========================================================================
-   MuseumMate Reusable UI Components (Cards, Buttons, Tables, Forms, Badges)
+   MuseumMate Reusable UI Components (Heritage Navy & Gold Editorial Theme)
    ========================================================================== */
 
 /* Modern Cards */
 .card {
     -fx-background-color: #ffffff;
-    -fx-background-radius: 14px;
-    -fx-border-color: #e8ecf4;
-    -fx-border-radius: 14px;
+    -fx-background-radius: 16px;
+    -fx-border-color: #e6e0d6;
+    -fx-border-radius: 16px;
     -fx-border-width: 1px;
     -fx-padding: 18px 22px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.035), 10, 0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.05), 12, 0, 0, 3);
 }
 
 .card-title {
-    -fx-font-size: 15px;
+    -fx-font-family: "Playfair Display", "Fraunces", "Georgia", serif;
+    -fx-font-size: 15.5px;
     -fx-font-weight: 700;
-    -fx-text-fill: #1e293b;
+    -fx-text-fill: #1a2744;
 }
 
 .card-subtitle {
     -fx-font-size: 12px;
-    -fx-text-fill: #64748b;
+    -fx-text-fill: #5c6473;
 }
 
 /* ==========================================================================
-   Buttons (Primary Solid vs Secondary Outline vs Danger)
+   Buttons (Deep Navy Primary vs Warm Outline Secondary vs Danger)
    ========================================================================== */
 .btn-primary {
-    -fx-background-color: #3b5bdb;
-    -fx-text-fill: #ffffff;
+    -fx-font-family: "Inter", "Satoshi", "Segoe UI Variable", "Segoe UI", sans-serif;
+    -fx-background-color: #1a2744;
+    -fx-text-fill: #faf8f5;
     -fx-font-size: 12.5px;
     -fx-font-weight: 700;
-    -fx-background-radius: 10px;
-    -fx-padding: 8px 18px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 16px;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.25), 6, 0, 0, 2);
+    -fx-graphic-text-gap: 7px;
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.18), 5, 0, 0, 2);
+}
+
+.btn-primary .ikonli-font-icon {
+    -fx-icon-color: #c9a24b;
+    -fx-icon-size: 14px;
 }
 
 .btn-primary:hover {
-    -fx-background-color: #3451c7;
-    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.38), 8, 0, 0, 3);
+    -fx-background-color: #24345a;
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.28), 7, 0, 0, 2);
 }
 
 .btn-primary:pressed {
-    -fx-background-color: #2b42a8;
+    -fx-background-color: #111a2e;
 }
 
 .btn-primary:disabled {
@@ -55,41 +63,68 @@
 }
 
 .btn-secondary {
+    -fx-font-family: "Inter", "Satoshi", "Segoe UI Variable", "Segoe UI", sans-serif;
     -fx-background-color: #ffffff;
-    -fx-text-fill: #334155;
-    -fx-border-color: #d1d5db;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-border-width: 1.2px;
+    -fx-text-fill: #1a2744;
+    -fx-border-color: #d1c7b7;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1px;
     -fx-font-size: 12px;
     -fx-font-weight: 600;
-    -fx-padding: 7px 16px;
+    -fx-padding: 7px 14px;
     -fx-cursor: hand;
+    -fx-graphic-text-gap: 6px;
+}
+
+.btn-secondary .ikonli-font-icon {
+    -fx-icon-color: #5c6473;
+    -fx-icon-size: 13px;
 }
 
 .btn-secondary:hover {
-    -fx-background-color: #f8fafc;
-    -fx-border-color: #94a3b8;
-    -fx-text-fill: #0f172a;
+    -fx-background-color: #faf8f5;
+    -fx-border-color: #c9a24b;
+    -fx-text-fill: #1a2744;
 }
 
 .btn-danger {
-    -fx-background-color: #fee2e2;
-    -fx-text-fill: #dc2626;
-    -fx-border-color: #fca5a5;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-border-width: 1.2px;
+    -fx-font-family: "Inter", "Satoshi", "Segoe UI Variable", "Segoe UI", sans-serif;
+    -fx-background-color: #fdf0f0;
+    -fx-text-fill: #b91c1c;
+    -fx-border-color: #f2bcbc;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1px;
     -fx-font-size: 12px;
     -fx-font-weight: 700;
-    -fx-padding: 7px 16px;
+    -fx-padding: 7px 14px;
     -fx-cursor: hand;
+    -fx-graphic-text-gap: 6px;
+}
+
+.btn-danger .ikonli-font-icon {
+    -fx-icon-color: #b91c1c;
+    -fx-icon-size: 13px;
 }
 
 .btn-danger:hover {
-    -fx-background-color: #dc2626;
+    -fx-background-color: #b91c1c;
     -fx-text-fill: #ffffff;
-    -fx-border-color: #dc2626;
+    -fx-border-color: #b91c1c;
+}
+
+.btn-danger:hover .ikonli-font-icon {
+    -fx-icon-color: #ffffff;
+}
+
+.formula-banner {
+    -fx-background-color: #f3efe6;
+    -fx-border-color: #dec996;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 14px 18px;
 }
 
 /* ==========================================================================
@@ -98,54 +133,54 @@
 .form-label {
     -fx-font-size: 12px;
     -fx-font-weight: 600;
-    -fx-text-fill: #334155;
+    -fx-text-fill: #2c3545;
 }
 
 .text-field, .password-field, .combo-box, .date-picker {
     -fx-background-color: #ffffff;
-    -fx-border-color: #cbd5e1;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
+    -fx-border-color: #d1c7b7;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
     -fx-border-width: 1.2px;
     -fx-padding: 7px 12px;
     -fx-font-size: 12.5px;
-    -fx-text-fill: #0f172a;
+    -fx-text-fill: #1a2744;
 }
 
 .text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused {
-    -fx-border-color: #3b5bdb;
-    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.20), 6, 0, 0, 1);
+    -fx-border-color: #1a2744;
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.16), 6, 0, 0, 1);
 }
 
 .text-area {
     -fx-background-color: #ffffff;
-    -fx-border-color: #cbd5e1;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
+    -fx-border-color: #d1c7b7;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
     -fx-border-width: 1.2px;
     -fx-font-size: 12.5px;
 }
 
 .text-area:focused {
-    -fx-border-color: #3b5bdb;
-    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.20), 6, 0, 0, 1);
+    -fx-border-color: #1a2744;
+    -fx-effect: dropshadow(gaussian, rgba(26, 39, 68, 0.16), 6, 0, 0, 1);
 }
 
 /* ==========================================================================
-   Modern TableView (Striped, Clean Divider, Soft Hover & Selection)
+   Modern TableView (Warm Ivory Striping, Crisp Divider & Selection)
    ========================================================================== */
 .table-view {
     -fx-background-color: #ffffff;
     -fx-background-radius: 12px;
-    -fx-border-color: #e8ecf4;
+    -fx-border-color: #e6e0d6;
     -fx-border-radius: 12px;
     -fx-border-width: 1px;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #f8fafc;
+    -fx-background-color: #faf8f5;
     -fx-background-radius: 12px 12px 0 0;
-    -fx-border-color: #e2e8f0;
+    -fx-border-color: #e6e0d6;
     -fx-border-width: 0 0 1.5px 0;
 }
 
@@ -158,99 +193,90 @@
 .table-view .column-header .label {
     -fx-font-size: 11.5px;
     -fx-font-weight: 700;
-    -fx-text-fill: #64748b;
+    -fx-text-fill: #5c6473;
     -fx-letter-spacing: 0.3px;
 }
 
 .table-row-cell {
     -fx-background-color: #ffffff;
-    -fx-border-color: #f1f5f9;
+    -fx-border-color: #efebe3;
     -fx-border-width: 0 0 1px 0;
     -fx-cell-size: 42px;
     -fx-font-size: 12.5px;
-    -fx-text-fill: #1e293b;
+    -fx-text-fill: #1a2744;
 }
 
 .table-row-cell:odd {
-    -fx-background-color: #fafbfc;
+    -fx-background-color: #fcfbf9;
 }
 
 .table-row-cell:hover {
-    -fx-background-color: #f0f4ff;
+    -fx-background-color: #f4f0e8;
 }
 
 .table-row-cell:selected {
-    -fx-background-color: #eef2ff;
+    -fx-background-color: #f3efe6;
 }
 
 .table-row-cell:selected .text {
-    -fx-fill: #3b5bdb;
+    -fx-fill: #1a2744;
     -fx-font-weight: 700;
 }
 
 /* ==========================================================================
-   Status & Urgency Badges
+   Status & Urgency Badges (WCAG AA Compliant)
    ========================================================================== */
 .badge-kritis {
-    -fx-background-color: #fee2e2;
+    -fx-background-color: #fdf0f0;
     -fx-text-fill: #b91c1c;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;
     -fx-padding: 3px 9px;
     -fx-background-radius: 20px;
-    -fx-border-color: #fca5a5;
+    -fx-border-color: #f2bcbc;
     -fx-border-radius: 20px;
     -fx-border-width: 1px;
 }
 
 .badge-tinggi {
-    -fx-background-color: #ffedd5;
-    -fx-text-fill: #c2410c;
+    -fx-background-color: #fdf2eb;
+    -fx-text-fill: #9a3412;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;
     -fx-padding: 3px 9px;
     -fx-background-radius: 20px;
-    -fx-border-color: #fed7aa;
+    -fx-border-color: #f4c7ab;
     -fx-border-radius: 20px;
     -fx-border-width: 1px;
 }
 
 .badge-sedang {
-    -fx-background-color: #fef3c7;
-    -fx-text-fill: #b45309;
+    -fx-background-color: #fdf6e7;
+    -fx-text-fill: #92400e;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;
     -fx-padding: 3px 9px;
     -fx-background-radius: 20px;
-    -fx-border-color: #fde68a;
+    -fx-border-color: #f0d399;
     -fx-border-radius: 20px;
     -fx-border-width: 1px;
 }
 
-.badge-rendah {
-    -fx-background-color: #ecfdf5;
-    -fx-text-fill: #047857;
+.badge-rendah, .badge-baik {
+    -fx-background-color: #eef7f0;
+    -fx-text-fill: #15803d;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;
     -fx-padding: 3px 9px;
     -fx-background-radius: 20px;
-    -fx-border-color: #a7f3d0;
+    -fx-border-color: #b7dec2;
     -fx-border-radius: 20px;
     -fx-border-width: 1px;
-}
-
-.badge-baik {
-    -fx-background-color: #ecfdf5;
-    -fx-text-fill: #047857;
-    -fx-font-weight: 800;
-    -fx-font-size: 10.5px;
-    -fx-padding: 3px 9px;
-    -fx-background-radius: 20px;
 }
 
 .badge-cukup {
-    -fx-background-color: #fffbeb;
-    -fx-text-fill: #b45309;
+    -fx-background-color: #fdf6e7;
+    -fx-text-fill: #92400e;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;
     -fx-padding: 3px 9px;
@@ -258,8 +284,8 @@
 }
 
 .badge-rusak-ringan {
-    -fx-background-color: #fff7ed;
-    -fx-text-fill: #c2410c;
+    -fx-background-color: #fdf2eb;
+    -fx-text-fill: #9a3412;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;
     -fx-padding: 3px 9px;
@@ -267,7 +293,7 @@
 }
 
 .badge-rusak-berat {
-    -fx-background-color: #fef2f2;
+    -fx-background-color: #fdf0f0;
     -fx-text-fill: #b91c1c;
     -fx-font-weight: 800;
     -fx-font-size: 10.5px;

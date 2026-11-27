@@ -92,9 +92,9 @@ public class PenggunaController {
         tablePengguna.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (btnToggleStatus != null) {
                 if (newVal != null) {
-                    btnToggleStatus.setText(newVal.isAktif() ? "⛔ Nonaktifkan Akun" : "✅ Aktifkan Akun");
+                    btnToggleStatus.setText(newVal.isAktif() ? "Nonaktifkan Akun" : "Aktifkan Akun");
                 } else {
-                    btnToggleStatus.setText("🔄 Nonaktifkan / Aktifkan");
+                    btnToggleStatus.setText("Nonaktifkan / Aktifkan");
                 }
             }
         });
