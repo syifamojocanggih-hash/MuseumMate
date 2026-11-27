@@ -1,109 +1,124 @@
 /* ==========================================================================
-   MuseumMate Dashboard Specific Components (PRD F7, F8, F9)
+   MuseumMate Dashboard Specific Components (Modern Vibrant SaaS Blue Theme)
    ========================================================================== */
 
 /* Hero Banner Container */
 .hero-card-carousel {
-    -fx-background-color: #0b1526;
+    -fx-background-color: linear-gradient(to right, #3B5BDB, #4C6EF5);
     -fx-background-radius: 16px;
-    -fx-border-color: rgba(255, 255, 255, 0.10);
+    -fx-border-color: rgba(255, 255, 255, 0.20);
     -fx-border-radius: 16px;
     -fx-border-width: 1px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 12, 0, 0, 4);
-    -fx-padding: 22px 26px;
+    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.22), 16, 0, 0, 6);
+    -fx-padding: 22px 28px;
 }
 
 .hero-card-carousel .hero-greeting-title {
-    -fx-font-size: 20px;
+    -fx-font-size: 21px;
     -fx-font-weight: 800;
     -fx-text-fill: #ffffff;
 }
 
 .hero-card-carousel .hero-greeting-sub {
-    -fx-font-size: 12.5px;
-    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+    -fx-text-fill: #e0e7ff;
     -fx-line-spacing: 2px;
+}
+
+.hero-btn-glass {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 12.5px;
+    -fx-padding: 9px 18px;
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.hero-btn-glass:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.30);
 }
 
 /* Stat Cards */
 .stat-card {
     -fx-background-color: #ffffff;
-    -fx-background-radius: 14px;
+    -fx-background-radius: 16px;
     -fx-border-color: #e8ecf4;
-    -fx-border-radius: 14px;
+    -fx-border-radius: 16px;
     -fx-border-width: 1px;
-    -fx-padding: 16px 20px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.03), 8, 0, 0, 2);
+    -fx-padding: 18px 22px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.035), 10, 0, 0, 2);
 }
 
-.stat-card-number {
-    -fx-font-size: 26px;
-    -fx-font-weight: 900;
-    -fx-text-fill: #0f172a;
-}
-
-.stat-card-title {
-    -fx-font-size: 12px;
+.stat-label {
+    -fx-font-size: 11px;
     -fx-font-weight: 700;
-    -fx-text-fill: #64748b;
+    -fx-text-fill: #8f9cae;
+    -fx-letter-spacing: 0.5px;
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #1e293b;
 }
 
 .stat-card-badge {
-    -fx-font-size: 10px;
+    -fx-font-size: 10.5px;
     -fx-font-weight: 800;
-    -fx-padding: 2px 7px;
+    -fx-padding: 3px 8px;
     -fx-background-radius: 6px;
 }
 
 /* Modern Progress Bars */
 .progress-bar {
     -fx-pref-height: 8px;
-    -fx-background-radius: 6px;
-    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
 }
 
-.progress-bar > .track {
+.progress-bar .track {
     -fx-background-color: #f1f5f9;
-    -fx-background-radius: 6px;
+    -fx-background-radius: 4px;
 }
 
-.progress-bar > .bar {
-    -fx-background-radius: 6px;
-    -fx-padding: 0;
+.progress-bar .bar {
+    -fx-background-color: #3b5bdb;
+    -fx-background-radius: 4px;
 }
 
-.progress-naskah > .bar {
-    -fx-background-color: linear-gradient(to right, #f59e0b, #d97706);
-}
-
-.progress-lukisan > .bar {
-    -fx-background-color: linear-gradient(to right, #ef4444, #dc2626);
-}
-
-.progress-artefak > .bar {
-    -fx-background-color: linear-gradient(to right, #0284c7, #0369a1);
-}
-
-.progress-fosil > .bar {
-    -fx-background-color: linear-gradient(to right, #a855f7, #9333ea);
-}
-
-/* Trend Line Chart Styling */
+/* Charts */
 .chart {
-    -fx-padding: 0;
+    -fx-padding: 10px;
+}
+
+.chart-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1e293b;
 }
 
 .chart-plot-background {
-    -fx-background-color: transparent;
+    -fx-background-color: #ffffff;
 }
 
 .chart-vertical-grid-lines,
 .chart-horizontal-grid-lines {
     -fx-stroke: #f1f5f9;
-    -fx-stroke-dash-array: 3 3;
+    -fx-stroke-width: 1px;
 }
 
-.chart-legend {
-    -fx-background-color: transparent;
-    -fx-padding: 6px 0 0 0;
+.axis {
+    -fx-tick-label-fill: #8f9cae;
+    -fx-tick-label-font-size: 11px;
+}
+
+.axis:left {
+    -fx-border-color: transparent #e2e8f0 transparent transparent;
+}
+
+.axis:bottom {
+    -fx-border-color: #e2e8f0 transparent transparent transparent;
 }

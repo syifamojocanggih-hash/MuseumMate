@@ -37,7 +37,7 @@
     -fx-font-family: "Segoe UI Variable", "Segoe UI", "Inter", sans-serif;
     -fx-font-size: 28px;
     -fx-font-weight: 900;
-    -fx-text-fill: #174C78;
+    -fx-text-fill: #3b5bdb;
 }
 
 .login-brand-sub {
@@ -48,9 +48,9 @@
 
 .login-brand-tag {
     -fx-font-size: 11px;
-    -fx-text-fill: #174C78;
+    -fx-text-fill: #3b5bdb;
     -fx-font-weight: bold;
-    -fx-background-color: #eaf1f7;
+    -fx-background-color: #eef2ff;
     -fx-padding: 3px 8px;
     -fx-background-radius: 6px;
 }
@@ -87,8 +87,8 @@
 }
 
 .login-input-box.focused {
-    -fx-border-color: #174C78;
-    -fx-effect: dropshadow(three-pass-box, rgba(23, 76, 120, 0.20), 8, 0, 0, 0);
+    -fx-border-color: #3b5bdb;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 91, 219, 0.20), 8, 0, 0, 0);
 }
 
 .login-input-icon {
@@ -125,23 +125,23 @@
 }
 
 .login-submit-btn {
-    -fx-background-color: #174C78;
+    -fx-background-color: #3b5bdb;
     -fx-text-fill: #ffffff;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 12px 20px;
-    -fx-background-radius: 9px;
+    -fx-background-radius: 10px;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(three-pass-box, rgba(23, 76, 120, 0.35), 10, 0, 0, 2);
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 91, 219, 0.35), 10, 0, 0, 2);
 }
 
 .login-submit-btn:hover {
-    -fx-background-color: #123C5E;
-    -fx-effect: dropshadow(three-pass-box, rgba(18, 60, 94, 0.45), 14, 0, 0, 3);
+    -fx-background-color: #3451c7;
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 81, 199, 0.45), 14, 0, 0, 3);
 }
 
 .login-submit-btn:pressed {
-    -fx-background-color: #0D2C46;
+    -fx-background-color: #2b42a8;
 }
 
 .login-demo-btn {

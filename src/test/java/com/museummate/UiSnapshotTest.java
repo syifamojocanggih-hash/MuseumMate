@@ -29,12 +29,10 @@ public class UiSnapshotTest {
         try {
             Platform.startup(latch::countDown);
         } catch (IllegalStateException e) {
-            // Already started
             latch.countDown();
         }
         latch.await(5, TimeUnit.SECONDS);
 
-        // Setup session for view loading
         Pengguna admin = new Pengguna("admin", "hash", "Ahmad Syifa", PeranPengguna.ADMIN, "SEMUA", true);
         admin.setIdPengguna(1);
         SessionManager.getInstance().login(admin);
@@ -83,8 +81,13 @@ public class UiSnapshotTest {
     @Test
     public void testCaptureScreenshots() throws Exception {
         captureFxml("/com/museummate/view/login.fxml", "snapshot_login.png", 980, 640);
+        captureFxml("/com/museummate/view/main_layout.fxml", "snapshot_main_dashboard.png", 1200, 750);
         captureFxml("/com/museummate/view/catat_pemeriksaan_dialog.fxml", "snapshot_catat_pemeriksaan.png", 650, 680);
         captureFxml("/com/museummate/view/pemeriksaan_view.fxml", "snapshot_pemeriksaan_view.png", 1100, 700);
-        captureFxml("/com/museummate/view/main_layout.fxml", "snapshot_main_dashboard.png", 1200, 750);
+        captureFxml("/com/museummate/view/tambah_jadwal_dialog.fxml", "snapshot_tambah_jadwal.png", 620, 560);
+        captureFxml("/com/museummate/view/log_audit_view.fxml", "snapshot_log_audit.png", 1100, 700);
+        captureFxml("/com/museummate/view/notifikasi_view.fxml", "snapshot_notifikasi_view.png", 1100, 700);
+        captureFxml("/com/museummate/view/prioritas_view.fxml", "snapshot_prioritas_view.png", 1100, 700);
+        captureFxml("/com/museummate/view/koleksi_view.fxml", "snapshot_koleksi_view.png", 1150, 720);
     }
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MuseumMate Base Styles & Layout Components
+   MuseumMate Base Styles & Layout Components (Vibrant Blue SaaS Theme)
    ========================================================================== */
 
 /* Global text fallback */
@@ -62,14 +62,13 @@
 }
 
 /* ==========================================================================
-   Sidebar Navigation (Navy Sapphire #174C78)
+   Sidebar Navigation (Vibrant Royal SaaS Blue #3B5BDB)
    ========================================================================== */
 .sidebar {
-    -fx-background-color: linear-gradient(to bottom, #174C78, #103859);
-    -fx-pref-width: 255px;
-    -fx-padding: 24px 16px;
-    -fx-border-color: #0d2f4d;
-    -fx-border-width: 0 1px 0 0;
+    -fx-background-color: linear-gradient(to bottom, #3B5BDB, #3451C7);
+    -fx-pref-width: 250px;
+    -fx-padding: 24px 14px;
+    -fx-border-color: transparent;
 }
 
 .sidebar-brand-title {
@@ -80,32 +79,33 @@
 }
 
 .sidebar-brand-subtitle {
-    -fx-text-fill: #c8dcee;
+    -fx-text-fill: #dbe4ff;
     -fx-font-size: 11px;
     -fx-font-weight: 600;
 }
 
 .nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #dce7f3;
+    -fx-text-fill: #e0e7ff;
     -fx-alignment: BASELINE_LEFT;
-    -fx-font-size: 12.5px;
+    -fx-font-size: 13px;
     -fx-padding: 10px 16px;
-    -fx-background-radius: 10px;
+    -fx-background-radius: 12px;
     -fx-cursor: hand;
     -fx-font-weight: 600;
 }
 
 .nav-button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-color: rgba(255, 255, 255, 0.16);
     -fx-text-fill: #ffffff;
 }
 
 .nav-button.active {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #174C78;
+    -fx-background-color: #f4f6fb;
+    -fx-text-fill: #3b5bdb;
     -fx-font-weight: 800;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 6, 0, 0, 2);
 }
 
 /* ==========================================================================
@@ -123,7 +123,7 @@
 }
 
 .search-box {
-    -fx-background-color: #f1f5f9;
+    -fx-background-color: #f8fafc;
     -fx-background-radius: 20px;
     -fx-border-color: #e2e8f0;
     -fx-border-radius: 20px;
@@ -134,8 +134,8 @@
 
 .search-box:focused-within {
     -fx-background-color: #ffffff;
-    -fx-border-color: #174C78;
-    -fx-effect: dropshadow(gaussian, rgba(23, 76, 120, 0.18), 8, 0, 0, 2);
+    -fx-border-color: #3b5bdb;
+    -fx-effect: dropshadow(gaussian, rgba(59, 91, 219, 0.18), 8, 0, 0, 2);
 }
 
 .search-input {
@@ -148,28 +148,53 @@
 }
 
 .avatar-circle {
-    -fx-background-color: #174C78;
+    -fx-background-color: #3b5bdb;
     -fx-background-radius: 20px;
-    -fx-min-width: 34px;
-    -fx-max-width: 34px;
-    -fx-min-height: 34px;
-    -fx-max-height: 34px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
     -fx-alignment: CENTER;
 }
 
 .avatar-text {
     -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
-    -fx-font-size: 12px;
-}
-
-.page-title {
-    -fx-font-size: 21px;
     -fx-font-weight: 800;
-    -fx-text-fill: #0f172a;
+    -fx-font-size: 12.5px;
 }
 
-.page-subtitle {
-    -fx-font-size: 12.5px;
+.header-user-name {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1e293b;
+}
+
+.header-user-role {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #8f9cae;
+    -fx-letter-spacing: 0.5px;
+}
+
+.header-date-badge {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 6px 12px;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
     -fx-text-fill: #64748b;
+}
+
+.header-notif-btn {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 6px 10px;
+    -fx-cursor: hand;
+}
+
+.header-notif-btn:hover {
+    -fx-background-color: #eef2ff;
+    -fx-border-color: #c7d2fe;
 }

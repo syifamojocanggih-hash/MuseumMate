@@ -66,31 +66,43 @@
         <!-- 4 Stat Metric Cards -->
         <HBox spacing="16">
             <!-- Total Koleksi -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
-                <Label text="TOTAL KOLEKSI TERDAFTAR" styleClass="stat-label" />
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="TOTAL KOLEKSI" styleClass="stat-label" HBox.hgrow="ALWAYS" />
+                    <Label text="4 Kategori" styleClass="stat-card-badge" style="-fx-background-color: #EEF2FF; -fx-text-fill: #3B5BDB;" />
+                </HBox>
                 <Label fx:id="lblTotalKoleksi" text="0" styleClass="stat-value" />
-                <Label text="Terdata dalam 4 kategori OOP" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+                <Label text="Terdata dalam 4 kategori OOP" style="-fx-font-size: 11px; -fx-text-fill: #8F9CAE;" />
             </VBox>
 
             <!-- Prioritas Kritis -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4" style="-fx-border-color: #fca5a5;">
-                <Label text="PRIORITAS KRITIS / TINGGI" styleClass="stat-label" style="-fx-text-fill: #991b1b;" />
-                <Label fx:id="lblPrioritasKritis" text="0" styleClass="stat-value" style="-fx-text-fill: #dc2626;" />
-                <Label text="Mendesak untuk ditindaklanjuti" style="-fx-font-size: 11px; -fx-text-fill: #b91c1c;" />
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="PRIORITAS KRITIS / TINGGI" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #991b1b;" />
+                    <Label text="Mendesak" styleClass="stat-card-badge" style="-fx-background-color: #FEF2F2; -fx-text-fill: #DC2626;" />
+                </HBox>
+                <Label fx:id="lblPrioritasKritis" text="0" styleClass="stat-value" style="-fx-text-fill: #DC2626;" />
+                <Label text="Perlu tindakan segera" style="-fx-font-size: 11px; -fx-text-fill: #B91C1C;" />
             </VBox>
 
             <!-- Jadwal Terlambat -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4" style="-fx-border-color: #fdba74;">
-                <Label text="JADWAL TERLAMBAT" styleClass="stat-label" style="-fx-text-fill: #9a3412;" />
-                <Label fx:id="lblJadwalTerlambat" text="0" styleClass="stat-value" style="-fx-text-fill: #d97706;" />
-                <Label text="Melewati batas rencana perawatan" style="-fx-font-size: 11px; -fx-text-fill: #ea580c;" />
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="JADWAL TERLAMBAT" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #9a3412;" />
+                    <Label text="Overdue" styleClass="stat-card-badge" style="-fx-background-color: #FFFBEB; -fx-text-fill: #D97706;" />
+                </HBox>
+                <Label fx:id="lblJadwalTerlambat" text="0" styleClass="stat-value" style="-fx-text-fill: #D97706;" />
+                <Label text="Melewati batas tanggal" style="-fx-font-size: 11px; -fx-text-fill: #EA580C;" />
             </VBox>
 
             <!-- Kondisi Prima -->
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4" style="-fx-border-color: #86efac;">
-                <Label text="KONDISI BAIK / PRIMA" styleClass="stat-label" style="-fx-text-fill: #166534;" />
-                <Label fx:id="lblKondisiBaik" text="0" styleClass="stat-value" style="-fx-text-fill: #16a34a;" />
-                <Label text="Stabil dalam ruang vitrin/galeri" style="-fx-font-size: 11px; -fx-text-fill: #15803d;" />
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="6">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="KONDISI BAIK / PRIMA" styleClass="stat-label" HBox.hgrow="ALWAYS" style="-fx-text-fill: #166534;" />
+                    <Label text="Stabil" styleClass="stat-card-badge" style="-fx-background-color: #F0FDF4; -fx-text-fill: #16A34A;" />
+                </HBox>
+                <Label fx:id="lblKondisiBaik" text="0" styleClass="stat-value" style="-fx-text-fill: #16A34A;" />
+                <Label text="Stabil dalam vitrin/galeri" style="-fx-font-size: 11px; -fx-text-fill: #15803d;" />
             </VBox>
         </HBox>
 

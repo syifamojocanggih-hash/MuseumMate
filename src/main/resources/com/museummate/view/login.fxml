@@ -91,7 +91,7 @@
                         <HBox spacing="8" maxWidth="Infinity" style="-fx-background-color: #f1f5f9; -fx-padding: 4px; -fx-background-radius: 10px;">
                             <Button fx:id="btnRoleAdmin" text="🛡️  Administrator" onAction="#handleSelectRoleAdmin"
                                     HBox.hgrow="ALWAYS" maxWidth="Infinity"
-                                    style="-fx-background-color: #174C78; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand;" />
+                                    style="-fx-background-color: #3b5bdb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand;" />
                             <Button fx:id="btnRoleKonservator" text="🔬  Konservator Museum" onAction="#handleSelectRoleKonservator"
                                     HBox.hgrow="ALWAYS" maxWidth="Infinity"
                                     style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand;" />
