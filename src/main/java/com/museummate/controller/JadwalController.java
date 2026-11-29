@@ -62,12 +62,13 @@ public class JadwalController {
 
     private void setupRoleAccess() {
         boolean isAdmin = SessionManager.getInstance().isAdmin();
+        boolean isKonservator = !isAdmin && SessionManager.getInstance().isLoggedIn();
         btnTambahJadwal.setVisible(isAdmin);
         btnTambahJadwal.setManaged(isAdmin);
         btnUbah.setVisible(isAdmin);
         btnUbah.setManaged(isAdmin);
-        btnSelesai.setVisible(isAdmin);
-        btnSelesai.setManaged(isAdmin);
+        btnSelesai.setVisible(isKonservator);
+        btnSelesai.setManaged(isKonservator);
         btnBatal.setVisible(isAdmin);
         btnBatal.setManaged(isAdmin);
         btnHapus.setVisible(isAdmin);
@@ -219,21 +220,45 @@ public class JadwalController {
 
     @FXML
     public void handleTandaiSelesai() {
+        if (SessionManager.getInstance().isAdmin()) {
+            AlertHelper.showWarning("Akses Ditolak", "Hanya Konservator yang dapat menyelesaikan perawatan dan mencatat bukti pemeriksaan.");
+            return;
+        }
+
         JadwalPerawatan selected = tableJadwal.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            AlertHelper.showWarning("Peringatan", "Pilih salah satu jadwal perawatan.");
+            AlertHelper.showWarning("Peringatan", "Pilih salah satu jadwal perawatan yang akan diselesaikan.");
+            return;
+        }
+
+        if (selected.getStatus() == StatusJadwal.SELESAI) {
+            AlertHelper.showWarning("Sudah Selesai", "Jadwal perawatan ini sudah berstatus SELESAI.");
+            return;
+        }
+        if (selected.getStatus() == StatusJadwal.DIBATALKAN) {
+            AlertHelper.showWarning("Sudah Dibatalkan", "Jadwal perawatan yang telah dibatalkan tidak dapat diselesaikan.");
             return;
         }
 
         try {
-            jadwalService.ubahStatus(selected.getIdJadwal(), StatusJadwal.SELESAI);
-            com.museummate.service.LogAktivitasService.catat("UBAH", "jadwal_perawatan", 
-                    "Menandai SELESAI jadwal perawatan ID #" + selected.getIdJadwal() + " (" + selected.getNamaKoleksi() + ")");
-            AlertHelper.showInfo("Sukses", "Status jadwal berhasil diperbarui menjadi SELESAI.");
-            loadDataJadwal();
-            com.museummate.util.DataSyncManager.notifyDataChanged();
-        } catch (SQLException e) {
-            AlertHelper.showError("Kesalahan", "Gagal memperbarui status: " + e.getMessage());
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/museummate/view/catat_pemeriksaan_dialog.fxml"));
+            Parent root = loader.load();
+
+            CatatPemeriksaanController controller = loader.getController();
+            controller.setJadwalTarget(selected);
+            controller.setOnSuccessCallback(() -> {
+                loadDataJadwal();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
+
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Selesaikan Jadwal & Catat Bukti Pemeriksaan");
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(tableJadwal.getScene().getWindow());
+            dialogStage.setScene(new Scene(root));
+            dialogStage.showAndWait();
+        } catch (IOException e) {
+            AlertHelper.showError("Kesalahan Dialog", "Gagal membuka form pencatatan bukti pemeriksaan: " + e.getMessage());
         }
     }
 

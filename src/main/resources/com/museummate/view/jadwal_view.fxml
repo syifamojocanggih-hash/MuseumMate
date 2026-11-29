@@ -48,7 +48,7 @@
             <Button fx:id="btnUbah" text="Ubah Jadwal" onAction="#handleUbahJadwal" styleClass="btn-secondary">
                 <graphic><FontIcon iconLiteral="fth-edit-3" iconSize="13" /></graphic>
             </Button>
-            <Button fx:id="btnSelesai" text="Tandai Selesai" onAction="#handleTandaiSelesai" styleClass="btn-secondary">
+            <Button fx:id="btnSelesai" text="Selesaikan &amp; Catat Bukti" onAction="#handleTandaiSelesai" styleClass="btn-primary">
                 <graphic><FontIcon iconLiteral="fth-check-circle" iconSize="13" /></graphic>
             </Button>
             <Button fx:id="btnBatal" text="Batalkan Jadwal" onAction="#handleBatalkanJadwal" styleClass="btn-secondary">

@@ -1,8 +1,11 @@
 package com.museummate.controller;
 
+import com.museummate.model.JadwalPerawatan;
 import com.museummate.model.Koleksi;
 import com.museummate.model.KondisiKoleksi;
 import com.museummate.model.Pemeriksaan;
+import com.museummate.model.StatusJadwal;
+import com.museummate.service.JadwalService;
 import com.museummate.service.KoleksiService;
 import com.museummate.service.PemeriksaanService;
 import com.museummate.util.AlertHelper;
@@ -54,6 +57,8 @@ public class CatatPemeriksaanController {
 
     private final PemeriksaanService pemeriksaanService = new PemeriksaanService();
     private final KoleksiService koleksiService = new KoleksiService();
+    private final JadwalService jadwalService = new JadwalService();
+    private JadwalPerawatan jadwalTarget;
     private final ObservableList<Koleksi> masterKoleksiList = FXCollections.observableArrayList();
     private FilteredList<Koleksi> filteredKoleksiList;
     private Runnable onSuccessCallback;
@@ -101,6 +106,24 @@ public class CatatPemeriksaanController {
             cmbKoleksi.setValue(target);
             cmbKoleksi.setDisable(true);
             cmbKondisiHasil.setValue(target.getKondisi());
+        }
+    }
+
+    public void setJadwalTarget(JadwalPerawatan jadwal) {
+        this.jadwalTarget = jadwal;
+        if (jadwal != null) {
+            for (Koleksi k : masterKoleksiList) {
+                if (k.getIdKoleksi() == jadwal.getIdKoleksi()) {
+                    setKoleksiTarget(k);
+                    break;
+                }
+            }
+            if (jadwal.getKegiatan() != null && !jadwal.getKegiatan().isBlank()) {
+                txtTindakan.setText(jadwal.getKegiatan());
+            }
+            if (jadwal.getKeterangan() != null && !jadwal.getKeterangan().isBlank()) {
+                txtCatatan.setText("Penyelesaian agenda jadwal: " + jadwal.getKeterangan());
+            }
         }
     }
 
@@ -231,7 +254,15 @@ public class CatatPemeriksaanController {
             com.museummate.service.LogAktivitasService.catat("TAMBAH", "pemeriksaan", 
                     "Mencatat pemeriksaan koleksi: " + selected.getKodeRegistrasi() + " - " + selected.getNama() + 
                     " (Kondisi baru: " + kondisi.getLabel() + ", Bukti foto: " + destFile.getName() + ")");
-            AlertHelper.showInfo("Sukses", "Pemeriksaan dan foto bukti berhasil dicatat dan kondisi koleksi telah diperbarui.");
+
+            if (jadwalTarget != null) {
+                jadwalService.ubahStatus(jadwalTarget.getIdJadwal(), StatusJadwal.SELESAI);
+                com.museummate.service.LogAktivitasService.catat("UBAH", "jadwal_perawatan",
+                        "Menandai SELESAI jadwal perawatan ID #" + jadwalTarget.getIdJadwal() + " (" + selected.getKodeRegistrasi() + ") beserta bukti pemeriksaan.");
+                AlertHelper.showInfo("Sukses", "Jadwal perawatan ditandai SELESAI, foto bukti & riwayat pemeriksaan berhasil dicatat.");
+            } else {
+                AlertHelper.showInfo("Sukses", "Pemeriksaan dan foto bukti berhasil dicatat dan kondisi koleksi telah diperbarui.");
+            }
             com.museummate.util.DataSyncManager.notifyDataChanged();
 
             if (onSuccessCallback != null) {
