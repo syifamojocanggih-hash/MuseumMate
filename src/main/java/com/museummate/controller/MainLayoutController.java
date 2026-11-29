@@ -134,7 +134,19 @@ public class MainLayoutController {
 
     private void updateNotifikasiBadge() {
         try {
-            int notifCount = jadwalService.getJumlahNotifikasiAktif();
+            int notifCount;
+            if (SessionManager.getInstance().hasSpesialisasi()) {
+                com.museummate.model.KategoriKoleksi spec = SessionManager.getInstance().getKategoriSpesialisasi();
+                List<JadwalPerawatan> overdue = jadwalService.getJadwalTerlambat();
+                List<JadwalPerawatan> upcoming = jadwalService.getJadwalMendatang(7);
+                if (spec != null) {
+                    overdue = overdue.stream().filter(j -> j.getKategoriKoleksi() == spec).toList();
+                    upcoming = upcoming.stream().filter(j -> j.getKategoriKoleksi() == spec).toList();
+                }
+                notifCount = overdue.size() + upcoming.size();
+            } else {
+                notifCount = jadwalService.getJumlahNotifikasiAktif();
+            }
             if (notifCount > 0) {
                 btnNavNotifikasi.setText("Notifikasi Jadwal (" + notifCount + ")");
                 if (btnTopNotifikasi != null) {
@@ -217,6 +229,13 @@ public class MainLayoutController {
         try {
             listTerlambat = jadwalService.getJadwalTerlambat();
             listMendatang = jadwalService.getJadwalMendatang(7);
+            if (SessionManager.getInstance().hasSpesialisasi()) {
+                com.museummate.model.KategoriKoleksi spec = SessionManager.getInstance().getKategoriSpesialisasi();
+                if (spec != null) {
+                    listTerlambat = listTerlambat.stream().filter(j -> j.getKategoriKoleksi() == spec).toList();
+                    listMendatang = listMendatang.stream().filter(j -> j.getKategoriKoleksi() == spec).toList();
+                }
+            }
             totalCount = listTerlambat.size() + listMendatang.size();
         } catch (Exception ignored) {}
 

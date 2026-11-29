@@ -24,7 +24,7 @@ public class PemeriksaanDAO {
 
     public List<Pemeriksaan> findByKoleksiId(int idKoleksi) throws SQLException {
         List<Pemeriksaan> list = new ArrayList<>();
-        String sql = "SELECT p.*, u.nama_lengkap AS nama_petugas, k.kode_registrasi, k.nama AS nama_koleksi " +
+        String sql = "SELECT p.*, u.nama_lengkap AS nama_petugas, k.kode_registrasi, k.nama AS nama_koleksi, k.kategori " +
                      "FROM pemeriksaan p " +
                      "JOIN pengguna u ON p.id_pengguna = u.id_pengguna " +
                      "JOIN koleksi k ON p.id_koleksi = k.id_koleksi " +
@@ -45,7 +45,7 @@ public class PemeriksaanDAO {
 
     public List<Pemeriksaan> findAllRecent(int limit) throws SQLException {
         List<Pemeriksaan> list = new ArrayList<>();
-        String sql = "SELECT p.*, u.nama_lengkap AS nama_petugas, k.kode_registrasi, k.nama AS nama_koleksi " +
+        String sql = "SELECT p.*, u.nama_lengkap AS nama_petugas, k.kode_registrasi, k.nama AS nama_koleksi, k.kategori " +
                      "FROM pemeriksaan p " +
                      "JOIN pengguna u ON p.id_pengguna = u.id_pengguna " +
                      "JOIN koleksi k ON p.id_koleksi = k.id_koleksi " +
@@ -192,6 +192,12 @@ public class PemeriksaanDAO {
         p.setNamaPetugas(rs.getString("nama_petugas"));
         p.setKodeKoleksi(rs.getString("kode_registrasi"));
         p.setNamaKoleksi(rs.getString("nama_koleksi"));
+        try {
+            String kat = rs.getString("kategori");
+            if (kat != null) {
+                p.setKategoriKoleksi(com.museummate.model.KategoriKoleksi.fromString(kat));
+            }
+        } catch (SQLException ignored) {}
 
         Date tgl = rs.getDate("tanggal_pemeriksaan");
         if (tgl != null) {

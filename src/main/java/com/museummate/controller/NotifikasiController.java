@@ -57,10 +57,10 @@ public class NotifikasiController {
     }
 
     private void setupRoleAccess() {
-        boolean isAdmin = SessionManager.getInstance().isAdmin();
+        boolean isKonservator = !SessionManager.getInstance().isAdmin() && SessionManager.getInstance().isLoggedIn();
         if (btnTandaiSelesai != null) {
-            btnTandaiSelesai.setVisible(isAdmin);
-            btnTandaiSelesai.setManaged(isAdmin);
+            btnTandaiSelesai.setVisible(isKonservator);
+            btnTandaiSelesai.setManaged(isKonservator);
         }
     }
 
@@ -108,6 +108,16 @@ public class NotifikasiController {
                 }
             }
         });
+
+        tableNotifikasi.setRowFactory(tv -> {
+            javafx.scene.control.TableRow<JadwalPerawatan> row = new javafx.scene.control.TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && (!row.isEmpty()) && !SessionManager.getInstance().isAdmin()) {
+                    handleTandaiSelesai();
+                }
+            });
+            return row;
+        });
     }
 
     @FXML
@@ -149,25 +159,35 @@ public class NotifikasiController {
 
     @FXML
     public void handleTandaiSelesai() {
-        if (!SessionManager.getInstance().isAdmin()) {
-            AlertHelper.showWarning("Akses Ditolak", "Kelola Jadwal Perawatan hanya dapat dilakukan oleh Administrator (UC-04).");
+        if (SessionManager.getInstance().isAdmin()) {
+            AlertHelper.showWarning("Akses Ditolak", "Hanya Konservator yang dapat menyelesaikan perawatan dan mencatat bukti pemeriksaan.");
             return;
         }
         JadwalPerawatan selected = tableNotifikasi.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            AlertHelper.showWarning("Peringatan", "Pilih salah satu jadwal yang ingin ditandai selesai.");
+            AlertHelper.showWarning("Peringatan", "Pilih salah satu jadwal yang akan diselesaikan & dicatat pemeriksaannya.");
             return;
         }
 
         try {
-            jadwalService.ubahStatus(selected.getIdJadwal(), StatusJadwal.SELESAI);
-            LogAktivitasService.catat("UBAH", "jadwal_perawatan",
-                    "Menandai SELESAI jadwal perawatan lewat menu notifikasi ID #" + selected.getIdJadwal() + " (" + selected.getNamaKoleksi() + ")");
-            AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil diselesaikan dan dihapus dari daftar notifikasi.");
-            loadNotifikasiData();
-            com.museummate.util.DataSyncManager.notifyDataChanged();
-        } catch (SQLException e) {
-            AlertHelper.showError("Kesalahan", "Gagal memperbarui status: " + e.getMessage());
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/com/museummate/view/catat_pemeriksaan_dialog.fxml"));
+            javafx.scene.Parent root = loader.load();
+
+            CatatPemeriksaanController controller = loader.getController();
+            controller.setJadwalTarget(selected);
+            controller.setOnSuccessCallback(() -> {
+                loadNotifikasiData();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
+
+            javafx.stage.Stage dialogStage = new javafx.stage.Stage();
+            dialogStage.setTitle("Catat Pemeriksaan & Selesaikan Jadwal");
+            dialogStage.initModality(javafx.stage.Modality.WINDOW_MODAL);
+            dialogStage.initOwner(tableNotifikasi.getScene().getWindow());
+            dialogStage.setScene(new javafx.scene.Scene(root));
+            dialogStage.showAndWait();
+        } catch (java.io.IOException e) {
+            AlertHelper.showError("Kesalahan Dialog", "Gagal membuka form pencatatan bukti pemeriksaan: " + e.getMessage());
         }
     }
 

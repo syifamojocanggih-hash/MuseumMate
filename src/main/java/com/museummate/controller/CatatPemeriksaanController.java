@@ -88,6 +88,12 @@ public class CatatPemeriksaanController {
 
         try {
             List<Koleksi> list = koleksiService.getAllKoleksi();
+            if (SessionManager.getInstance().hasSpesialisasi()) {
+                com.museummate.model.KategoriKoleksi spec = SessionManager.getInstance().getKategoriSpesialisasi();
+                if (spec != null) {
+                    list = list.stream().filter(k -> k.getKategori() == spec).toList();
+                }
+            }
             masterKoleksiList.setAll(list);
             if (!filteredKoleksiList.isEmpty()) {
                 cmbKoleksi.setValue(filteredKoleksiList.get(0));

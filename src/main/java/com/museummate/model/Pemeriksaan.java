@@ -13,6 +13,7 @@ public class Pemeriksaan {
     private String namaPetugas;
     private String kodeKoleksi;
     private String namaKoleksi;
+    private KategoriKoleksi kategoriKoleksi;
     private LocalDate tanggalPemeriksaan;
     private KondisiKoleksi kondisiHasil;
     private String tindakan;
@@ -81,6 +82,14 @@ public class Pemeriksaan {
 
     public void setNamaKoleksi(String namaKoleksi) {
         this.namaKoleksi = namaKoleksi;
+    }
+
+    public KategoriKoleksi getKategoriKoleksi() {
+        return kategoriKoleksi;
+    }
+
+    public void setKategoriKoleksi(KategoriKoleksi kategoriKoleksi) {
+        this.kategoriKoleksi = kategoriKoleksi;
     }
 
     public LocalDate getTanggalPemeriksaan() {

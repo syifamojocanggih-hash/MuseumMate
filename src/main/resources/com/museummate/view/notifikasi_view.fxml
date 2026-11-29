@@ -65,7 +65,7 @@
         <HBox alignment="CENTER_LEFT" spacing="12">
             <Label text="Daftar Peringatan Jadwal Perawatan" styleClass="card-title" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnTandaiSelesai" text="Tandai Selesai" onAction="#handleTandaiSelesai" styleClass="btn-secondary">
+            <Button fx:id="btnTandaiSelesai" text="Catat Pemeriksaan &amp; Selesaikan" onAction="#handleTandaiSelesai" styleClass="btn-primary">
                 <graphic><FontIcon iconLiteral="fth-check-circle" iconSize="13" /></graphic>
             </Button>
         </HBox>

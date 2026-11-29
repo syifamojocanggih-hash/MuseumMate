@@ -450,7 +450,14 @@ public class PemeriksaanController {
 
     public void loadAllRecentPemeriksaan() {
         try {
-            masterPemeriksaanList = pemeriksaanService.getRecentPemeriksaan(100);
+            List<Pemeriksaan> all = pemeriksaanService.getRecentPemeriksaan(100);
+            if (SessionManager.getInstance().hasSpesialisasi()) {
+                com.museummate.model.KategoriKoleksi spec = SessionManager.getInstance().getKategoriSpesialisasi();
+                if (spec != null) {
+                    all = all.stream().filter(p -> p.getKategoriKoleksi() == spec).toList();
+                }
+            }
+            masterPemeriksaanList = all;
             applyPeriodeFilter();
         } catch (SQLException e) {
             AlertHelper.showError("Kesalahan", "Gagal memuat riwayat pemeriksaan: " + e.getMessage());
