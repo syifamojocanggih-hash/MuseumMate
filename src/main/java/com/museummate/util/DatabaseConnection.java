@@ -117,111 +117,26 @@ public class DatabaseConnection {
                     stmt.executeUpdate("DELETE FROM pengguna WHERE username = 'konservator' OR (peran = 'KONSERVATOR' AND spesialisasi = 'SEMUA')");
                 } catch (SQLException ignored) {}
 
-                // Tautkan foto fisik riil ke seluruh koleksi Siola (timpa placeholder/default lama, tetap jaga unggahan manual di uploads/)
+                // Migrasi otomatis ke dataset 51 koleksi terverifikasi (tanpa duplikat foto/lukisan)
+                // jika database masih berisi dataset lama (336 item) atau kosong
                 try {
-                    String cond = " AND (foto_path IS NULL OR foto_path = '' OR foto_path LIKE '/com/museummate/images/%')";
-                    String[] fotoMappings = {
-                        // Reset default lama agar tertimpa pemetaan terbaru yang lebih spesifik
-                        "UPDATE koleksi SET foto_path = NULL WHERE foto_path LIKE '/com/museummate/images/%'",
-
-                        // Koleksi Ikonik Spesifik
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/siola_exhibition.jpg' WHERE kode_registrasi = 'SIOLA-ART-001'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/siola_slide1_ordelama.jpg' WHERE kode_registrasi = 'SIOLA-NSK-001'" + cond,
-
-                        // Numismatik (Koin & Uang Kertas)
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/num_cent_ni.jpg' WHERE kode_registrasi LIKE 'SIOLA-NUM-%' AND (nama LIKE '%1 Cent%' OR nama LIKE '%Nederlandsch-Indie%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/num_gulden_coin.jpg' WHERE kode_registrasi LIKE 'SIOLA-NUM-%' AND nama LIKE '%Koin Perak%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/num_djb_gulden.jpg' WHERE kode_registrasi LIKE 'SIOLA-NUM-%' AND nama LIKE '%De Javasche Bank%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/num_dai_nippon.jpg' WHERE kode_registrasi LIKE 'SIOLA-NUM-%' AND (nama LIKE '%Jepang%' OR nama LIKE '%Dai Nippon%' OR nama LIKE '%Ginsen%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/num_ori.jpg' WHERE kode_registrasi LIKE 'SIOLA-NUM-%' AND nama LIKE '%ORI%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/num_bi_1957.jpg' WHERE kode_registrasi LIKE 'SIOLA-NUM-%'" + cond,
-
-                        // Transportasi & Lalu Lintas Kota
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_becak.jpg' WHERE nama LIKE '%Becak%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_bemo.jpg' WHERE (nama LIKE '%Bemo%' OR nama LIKE '%Angguna%' OR nama LIKE '%Helicak%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_ontel.jpg' WHERE (nama LIKE '%Sepeda%' OR nama LIKE '%Ontel%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_lampu_lalin.jpg' WHERE (nama LIKE '%Lampu Pengatur%' OR nama LIKE '%Plang Nama%' OR nama LIKE '%Rambu%')" + cond,
-
-                        // Pemadam Kebakaran (Brandweer)
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_helm_damkar.jpg' WHERE nama LIKE '%Helm%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_damkar.jpg' WHERE (nama LIKE '%Pemadam%' OR nama LIKE '%Brandweer%' OR nama LIKE '%Nozzle%' OR nama LIKE '%Selang%')" + cond,
-
-                        // Medis, Perkantoran & Musik
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_medis.jpg' WHERE (nama LIKE '%Sterilisator%' OR nama LIKE '%Infus%' OR nama LIKE '%Timbangan%' OR nama LIKE '%Farmasi%' OR nama LIKE '%Mortar%' OR nama LIKE '%Tensimeter%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_ketik.jpg' WHERE nama LIKE '%Mesin Ketik%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_telepon.jpg' WHERE nama LIKE '%Telepon%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_piano.jpg' WHERE (nama LIKE '%Piano%' OR nama LIKE '%Biola%' OR nama LIKE '%Gitar%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_radio.jpg' WHERE (nama LIKE '%Radio%' OR nama LIKE '%Mikrofon%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_patung_perunggu.jpg' WHERE nama LIKE '%Patung%'" + cond,
-
-                        // Seni Pertunjukan, Wayang, Keramik, Terakota, Perjuangan & Busana
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_wayang_potehi.jpg' WHERE nama LIKE '%Wayang Potehi%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_wayang_kulit.jpg' WHERE nama LIKE '%Wayang Kulit%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_batik.jpg' WHERE (nama LIKE '%Batik%' OR nama LIKE '%Kain%' OR nama LIKE '%Busana%' OR nama LIKE '%Udeng%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_keramik_ming.jpg' WHERE (nama LIKE '%Keramik%' OR nama LIKE '%Porselen%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_terakota.jpg' WHERE (nama LIKE '%Terakota%' OR nama LIKE '%Tempayan%' OR nama LIKE '%Kendi%' OR nama LIKE '%Anglo%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_katana.jpg' WHERE (nama LIKE '%Katana%' OR nama LIKE '%Bayonet%' OR nama LIKE '%Pedang%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_seragam_pejuang.jpg' WHERE (nama LIKE '%Bambu Runcing%' OR nama LIKE '%Seragam%' OR nama LIKE '%Bendera%' OR nama LIKE '%Koper%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_trofi.jpg' WHERE (nama LIKE '%Trofi%' OR nama LIKE '%Piala%' OR nama LIKE '%Plakat%')" + cond,
-
-                        // Naskah, Peta, Cetak Biru & Audio Arsip
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/nsk_peta_surabaya.jpg' WHERE nama LIKE '%Peta%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/nsk_trem_surabaya.jpg' WHERE nama LIKE '%Trem%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/nsk_piringan_hitam.jpg' WHERE (nama LIKE '%Piringan%' OR nama LIKE '%Kaset%')" + cond,
-
-                        // Lukisan
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/luk_surabaya.jpg' WHERE kategori = 'LUKISAN' AND (nama LIKE '%Lanskap%' OR nama LIKE '%Barikade%' OR nama LIKE '%Kalimas%')" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/luk_burgemeester.jpg' WHERE kategori = 'LUKISAN'" + cond,
-
-                        // Fosil
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/fos_kayu.jpg' WHERE kategori = 'FOSIL' AND nama LIKE '%Kayu%'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/fos_kerang.jpg' WHERE kategori = 'FOSIL'" + cond,
-
-                        // Fallback per kategori agar 100% koleksi memiliki foto
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/nsk_manuskrip.jpg' WHERE kategori = 'NASKAH'" + cond,
-                        "UPDATE koleksi SET foto_path = '/com/museummate/images/koleksi/art_kerajinan.jpg' WHERE kategori = 'ARTEFAK'" + cond
-                    };
-                    for (String sql : fotoMappings) {
-                        stmt.executeUpdate(sql);
+                    ResultSet rsLegacy = stmt.executeQuery(
+                            "SELECT (SELECT COUNT(*) FROM koleksi) AS total_k, " +
+                            "(SELECT COUNT(*) FROM koleksi WHERE kode_registrasi IN ('SIOLA-LUK-026', 'SIOLA-NUM-191')) AS legacy_k");
+                    if (rsLegacy.next()) {
+                        int totalK = rsLegacy.getInt("total_k");
+                        int legacyK = rsLegacy.getInt("legacy_k");
+                        if (totalK == 0 || legacyK > 0) {
+                            executeSqlScript(conn, "/db/seed_data.sql");
+                        }
                     }
-                } catch (SQLException ignored) {}
-
-                // Tautkan foto fisik autentik ke seluruh 335 koleksi Museum Siola
-                try {
-                    executeSqlScript(conn, "/db/update_koleksi_photos.sql");
-                } catch (Exception e) {
-                    System.err.println("Sinkronisasi foto koleksi: " + e.getMessage());
+                } catch (SQLException e) {
+                    System.err.println("Sinkronisasi dataset terverifikasi: " + e.getMessage());
                 }
 
                 // Pastikan akun bawaan memiliki hash BCrypt yang valid
                 stmt.executeUpdate("UPDATE pengguna SET password_hash = '$2a$10$X5n4R/yuL10Mh.BtxxXctOO05edLPDZ6ofQDEZyBTxkLud2ObNzRC' WHERE username = 'admin'");
                 stmt.executeUpdate("UPDATE pengguna SET password_hash = '$2a$10$EpwndmY6IelLsj9hUCFR1e9v5j7CvB2Ao/LJm0v0kVNO/Jek9EIbe' WHERE username IN ('konservator_artefak', 'konservator_naskah', 'konservator_lukisan', 'konservator_fosil')");
-
-                // Lengkapi jadwal perawatan rutin konservasi museum yang realistis jika baru ada data minimal (<= 3 baris)
-                try {
-                    ResultSet rsJadwalCount = stmt.executeQuery("SELECT COUNT(*) FROM jadwal_perawatan");
-                    if (rsJadwalCount.next() && rsJadwalCount.getInt(1) <= 3) {
-                        String[] jadwalRutin = {
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 1 DAY), 'Penggantian Silika Gel & Kontrol RH Vitrin Numismatik', 'Menjaga kelembaban relatif 45-50% pada lemari display uang kertas 1957.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-NUM-191' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 2 DAY), 'Pembersihan Debu Mikrofiber & Cek Pigura Kayu Jati', 'Pembersihan kering permukaan kanvas dan inspeksi rayap pada bingkai prada emas.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-LUK-001' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Inspeksi Lapisan Pernis Damar & Retak Seribu (Craquelure)', 'Pemantauan stabilitas lapisan cat minyak dan kondisi kanvas di galeri utama.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-LUK-003' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 5 DAY), 'Pengecekan Vitrin UV Filter & Penyerap Asam (Acid-Free Folder)', 'Perawatan rutin mingguan manuskrip kertas asli untuk mencegah penguningan.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-NSK-017' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 6 DAY), 'Konsolidasi Tepi Peta & Pengukuran Kelembaban Ruang Arsip', 'Pengecekan rutin kertas kartografi kolonial berskala 1:10.000 pada suhu 20-22°C.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-NSK-023' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 10 DAY), 'Pelapisan Ulang Paraloid B-72 & Anti-Korosi Lempeng Tembaga', 'Perlindungan permukaan inskripsi huruf Kawi dari oksidasi udara lembab.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-NSK-001' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 12 DAY), 'Pengecekan Tekanan Ban, Rangka Besi & Cat Armada Damkar 1982', 'Perawatan mekanik bulanan koleksi transportasi berat di Hall Utama Siola.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-015' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 14 DAY), 'Fumigasi Preventif & Aerasi Koleksi Tekstil Batik Tulis', 'Pencegahan ngengat dan jamur pada serat kain katun motif Kenthongan.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-060' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 18 DAY), 'Pembersihan Kuas Halus & Pemeriksaan Struktur Kayu Wayang Potehi', 'Perawatan rutin boneka kayu dan kostum sulam koleksi klenteng Surabaya.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-049' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 21 DAY), 'Inspeksi Penggaraman (Efflorescence) & Kelembaban Vitrin Fosil', 'Pemantauan mikro-iklim spesimen cangkang kerang purba Delta Kalimas.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-FOS-001' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_ADD(CURDATE(), INTERVAL 25 DAY), 'Kalibrasi Termohigrometer & Pembersihan Spesimen Kayu Membatu', 'Pengecekan kestabilan alas penyangga dan kebersihan debu fosil aluvial.', 'DIRENCANAKAN' FROM koleksi WHERE kode_registrasi = 'SIOLA-FOS-004' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_SUB(CURDATE(), INTERVAL 14 DAY), 'Pembersihan Koin Perak Gulden dengan Etanol & Penyimpanan Kapsul Bebas PVC', 'Jadwal rutin bulanan numismatik selesai dilaksanakan oleh tim konservasi.', 'SELESAI' FROM koleksi WHERE kode_registrasi = 'SIOLA-NUM-053' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_SUB(CURDATE(), INTERVAL 20 DAY), 'Pelumasan Engkol Kayu & Pembersihan Bakelit Telepon PTT 1920', 'Pembersihan karat ringan bagian logam dan pelapisan lilin mikrokristalin.', 'SELESAI' FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-037' LIMIT 1",
-                            "INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) SELECT id_koleksi, DATE_SUB(CURDATE(), INTERVAL 28 DAY), 'Pembersihan Mekanik Tuts & Pelumasan Tuas Mesin Ketik Underwood No. 5', 'Perawatan berkala triwulanan perangkat administrasi Gemeente Soerabaia.', 'SELESAI' FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-035' LIMIT 1"
-                        };
-                        for (String sql : jadwalRutin) {
-                            stmt.executeUpdate(sql);
-                        }
-                    }
-                } catch (SQLException ignored) {}
                 
                 // Pastikan tabel log_aktivitas (PRD F10) dibuat jika database sudah ada sebelumnya
                 ResultSet rsLog = stmt.executeQuery("SHOW TABLES LIKE 'log_aktivitas'");
