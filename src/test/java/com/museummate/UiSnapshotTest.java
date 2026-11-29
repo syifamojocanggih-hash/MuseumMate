@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 
 public class UiSnapshotTest {
 
-    private static final String OUTPUT_DIR = "C:/Users/ASUS/.gemini/antigravity/brain/bb6885d5-0086-4a38-81d3-d15c8b3e3556/screenshots/";
+    private static final String OUTPUT_DIR = "target/screenshots/";
 
     @BeforeAll
     public static void initJavaFX() throws Exception {

@@ -56,6 +56,7 @@ public class JadwalController {
         setupRoleAccess();
         setupTableColumns();
         loadDataJadwal();
+        com.museummate.util.DataSyncManager.registerListener(this::loadDataJadwal);
     }
 
     private void setupRoleAccess() {
@@ -146,7 +147,10 @@ public class JadwalController {
             Parent root = loader.load();
 
             TambahJadwalController controller = loader.getController();
-            controller.setOnSuccessCallback(this::loadDataJadwal);
+            controller.setOnSuccessCallback(() -> {
+                loadDataJadwal();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
 
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Susun Jadwal Perawatan Baru");
@@ -173,6 +177,7 @@ public class JadwalController {
                     "Menandai SELESAI jadwal perawatan ID #" + selected.getIdJadwal() + " (" + selected.getNamaKoleksi() + ")");
             AlertHelper.showInfo("Sukses", "Status jadwal berhasil diperbarui menjadi SELESAI.");
             loadDataJadwal();
+            com.museummate.util.DataSyncManager.notifyDataChanged();
         } catch (SQLException e) {
             AlertHelper.showError("Kesalahan", "Gagal memperbarui status: " + e.getMessage());
         }
@@ -192,6 +197,7 @@ public class JadwalController {
                     "Membatalkan jadwal perawatan ID #" + selected.getIdJadwal() + " (" + selected.getNamaKoleksi() + ")");
             AlertHelper.showInfo("Sukses", "Jadwal berhasil dibatalkan.");
             loadDataJadwal();
+            com.museummate.util.DataSyncManager.notifyDataChanged();
         } catch (SQLException e) {
             AlertHelper.showError("Kesalahan", "Gagal memperbarui status: " + e.getMessage());
         }
@@ -214,6 +220,7 @@ public class JadwalController {
                         "Menghapus jadwal perawatan ID #" + selected.getIdJadwal() + " (" + selected.getNamaKoleksi() + ")");
                 AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil dihapus.");
                 loadDataJadwal();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
             } catch (SQLException e) {
                 AlertHelper.showError("Kesalahan", "Gagal menghapus jadwal: " + e.getMessage());
             }

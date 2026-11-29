@@ -171,3 +171,7 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# MS Office temporary lock files
+~$*
+

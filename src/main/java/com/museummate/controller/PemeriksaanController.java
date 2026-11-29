@@ -40,6 +40,9 @@ import java.util.List;
  */
 public class PemeriksaanController {
 
+    @FXML private Label lblPageTitle;
+    @FXML private Label lblPageSubtitle;
+    @FXML private Button btnBukaCatat;
     @FXML private ComboBox<Koleksi> cmbPilihKoleksi;
     @FXML private Label lblTotalCatatan;
 
@@ -59,15 +62,33 @@ public class PemeriksaanController {
 
     @FXML
     public void initialize() {
+        setupRoleAccess();
         setupTableColumns();
         loadKoleksiComboBox();
         loadAllRecentPemeriksaan();
+        com.museummate.util.DataSyncManager.registerListener(this::loadAllRecentPemeriksaan);
 
         cmbPilihKoleksi.valueProperty().addListener((obs, oldV, newV) -> {
             if (newV != null) {
                 loadPemeriksaanByKoleksi(newV.getIdKoleksi());
             }
         });
+    }
+
+    private void setupRoleAccess() {
+        boolean isAdmin = SessionManager.getInstance().isAdmin();
+        if (btnBukaCatat != null) {
+            btnBukaCatat.setVisible(!isAdmin);
+            btnBukaCatat.setManaged(!isAdmin);
+        }
+        if (isAdmin) {
+            if (lblPageTitle != null) {
+                lblPageTitle.setText("Riwayat Pemeriksaan Fisik Koleksi");
+            }
+            if (lblPageSubtitle != null) {
+                lblPageSubtitle.setText("Penelusuran seluruh riwayat hasil pemeriksaan dan tindakan konservasi fisik koleksi museum.");
+            }
+        }
     }
 
     private void setupTableColumns() {
@@ -249,6 +270,7 @@ public class PemeriksaanController {
             controller.setOnSuccessCallback(() -> {
                 loadAllRecentPemeriksaan();
                 loadKoleksiComboBox();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
             });
 
             Stage dialogStage = new Stage();

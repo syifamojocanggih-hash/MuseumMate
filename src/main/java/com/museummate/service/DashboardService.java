@@ -46,7 +46,8 @@ public class DashboardService {
     }
 
     public DashboardStats getStats(KategoriKoleksi filterKategori) throws SQLException {
-        List<Koleksi> all = koleksiDAO.findAll();
+        List<Koleksi> allKoleksiMuseum = koleksiDAO.findAll();
+        List<Koleksi> all = allKoleksiMuseum;
         if (filterKategori != null) {
             all = all.stream().filter(k -> k.getKategori() == filterKategori).toList();
         }
@@ -57,13 +58,16 @@ public class DashboardService {
             perKategori.put(k, 0);
         }
 
+        for (Koleksi k : allKoleksiMuseum) {
+            perKategori.put(k.getKategori(), perKategori.get(k.getKategori()) + 1);
+        }
+
         Map<KondisiKoleksi, Integer> perKondisi = new EnumMap<>(KondisiKoleksi.class);
         for (KondisiKoleksi k : KondisiKoleksi.values()) {
             perKondisi.put(k, 0);
         }
 
         for (Koleksi k : all) {
-            perKategori.put(k.getKategori(), perKategori.get(k.getKategori()) + 1);
             perKondisi.put(k.getKondisi(), perKondisi.get(k.getKondisi()) + 1);
         }
 

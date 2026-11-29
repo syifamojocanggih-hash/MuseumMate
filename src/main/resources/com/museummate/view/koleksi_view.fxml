@@ -48,6 +48,7 @@
         <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
             <TableView fx:id="tableKoleksi" VBox.vgrow="ALWAYS">
                 <columns>
+                    <TableColumn fx:id="colFoto" text="Foto" prefWidth="64.0" sortable="false" style="-fx-alignment: CENTER;" />
                     <TableColumn fx:id="colKode" text="Kode Registrasi" prefWidth="110.0" />
                     <TableColumn fx:id="colNama" text="Nama Benda Koleksi" prefWidth="230.0" />
                     <TableColumn fx:id="colKategori" text="Kategori" prefWidth="95.0" />

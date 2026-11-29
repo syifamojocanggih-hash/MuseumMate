@@ -47,10 +47,10 @@
                 <HBox alignment="CENTER_LEFT" spacing="8">
                     <Label text="TOTAL KOLEKSI" minWidth="-Infinity" styleClass="stat-label" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label text="4 KATEGORI" minWidth="-Infinity" styleClass="stat-tag" />
+                    <Label fx:id="lblTotalKoleksiTag" text="4 KATEGORI" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
                 <Label fx:id="lblTotalKoleksi" text="0" styleClass="stat-value" />
-                <Label text="Dalam 4 kategori OOP" styleClass="stat-sub" />
+                <Label fx:id="lblTotalKoleksiSub" text="Dalam 4 kategori OOP" styleClass="stat-sub" />
                 <ProgressBar fx:id="progressTotalStat" progress="1.0" maxWidth="Infinity" styleClass="stat-progress, stat-progress-gold" />
             </VBox>
 
@@ -60,10 +60,10 @@
                     <FontIcon iconLiteral="fth-alert-triangle" iconSize="12" iconColor="#5c6473" />
                     <Label text="KRITIS / TINGGI" minWidth="-Infinity" styleClass="stat-label" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label text="MENDESAK" minWidth="-Infinity" styleClass="stat-tag" />
+                    <Label fx:id="lblPrioritasKritisTag" text="MENDESAK" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
                 <Label fx:id="lblPrioritasKritis" text="0" styleClass="stat-value" style="-fx-text-fill: #b9382c;" />
-                <Label text="Perlu tindakan segera" styleClass="stat-sub" />
+                <Label fx:id="lblPrioritasKritisSub" text="Perlu tindakan segera" styleClass="stat-sub" />
                 <ProgressBar fx:id="progressKritisStat" progress="0.98" maxWidth="Infinity" styleClass="stat-progress, stat-progress-red" />
             </VBox>
 
@@ -72,10 +72,10 @@
                 <HBox alignment="CENTER_LEFT" spacing="8">
                     <Label text="JADWAL TERLAMBAT" minWidth="-Infinity" styleClass="stat-label" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label text="OVERDUE" minWidth="-Infinity" styleClass="stat-tag" />
+                    <Label fx:id="lblJadwalTerlambatTag" text="OVERDUE" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
                 <Label fx:id="lblJadwalTerlambat" text="0" styleClass="stat-value" style="-fx-text-fill: #b87314;" />
-                <Label text="Melewati batas tanggal" styleClass="stat-sub" />
+                <Label fx:id="lblJadwalTerlambatSub" text="Melewati batas tanggal" styleClass="stat-sub" />
                 <ProgressBar fx:id="progressTerlambatStat" progress="0.06" maxWidth="Infinity" styleClass="stat-progress, stat-progress-ochre" />
             </VBox>
 
@@ -84,10 +84,10 @@
                 <HBox alignment="CENTER_LEFT" spacing="8">
                     <Label text="KONDISI BAIK" minWidth="-Infinity" styleClass="stat-label" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label text="STABIL" minWidth="-Infinity" styleClass="stat-tag" />
+                    <Label fx:id="lblKondisiBaikTag" text="STABIL" minWidth="-Infinity" styleClass="stat-tag" />
                 </HBox>
                 <Label fx:id="lblKondisiBaik" text="0" styleClass="stat-value" style="-fx-text-fill: #2f7a53;" />
-                <Label text="Stabil di vitrin/galeri" styleClass="stat-sub" />
+                <Label fx:id="lblKondisiBaikSub" text="Stabil di vitrin/galeri" styleClass="stat-sub" />
                 <ProgressBar fx:id="progressBaikStat" progress="0.84" maxWidth="Infinity" styleClass="stat-progress, stat-progress-green" />
             </VBox>
         </HBox>
@@ -117,7 +117,7 @@
             <!-- Right Card: Agenda Konservasi -->
             <VBox fx:id="cardAgendaKonservasi" styleClass="card" spacing="14" HBox.hgrow="ALWAYS" prefWidth="500.0">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <Label text="Agenda Konservasi" styleClass="card-title" />
+                    <Label fx:id="lblTitleAgendaKonservasi" text="Agenda Konservasi" styleClass="card-title" />
                     <Region HBox.hgrow="ALWAYS" />
                     <Button fx:id="btnSemuaAgenda" text="Semua Jadwal" onAction="#handleAgendaSemuaClick" styleClass="btn-secondary, btn-sm" />
                 </HBox>
@@ -146,7 +146,7 @@
         <HBox spacing="18" alignment="TOP_LEFT">
             <!-- Left Card: Sebaran Koleksi Berdasarkan Kategori -->
             <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="500.0" spacing="14">
-                <Label text="Sebaran Koleksi Berdasarkan Kategori" styleClass="card-title" />
+                <Label fx:id="lblTitleSebaranKategori" text="Sebaran Koleksi Berdasarkan Kategori" styleClass="card-title" />
                 <VBox spacing="10">
                     <!-- Naskah Kuno -->
                     <VBox spacing="4">
@@ -188,7 +188,7 @@
 
             <!-- Right Card: Proporsi Kondisi Fisik -->
             <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="500.0" spacing="14">
-                <Label text="Proporsi Kondisi Fisik Terkini" styleClass="card-title" />
+                <Label fx:id="lblTitleProporsiKondisi" text="Proporsi Kondisi Fisik Terkini" styleClass="card-title" />
                 <VBox spacing="10">
                     <!-- Baik -->
                     <VBox spacing="4">

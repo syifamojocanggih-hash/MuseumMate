@@ -77,9 +77,21 @@ public class DashboardController {
     @FXML private javafx.scene.control.Button btnHeroCatatPemeriksaan;
 
     @FXML private Label lblTotalKoleksi;
+    @FXML private Label lblTotalKoleksiTag;
+    @FXML private Label lblTotalKoleksiSub;
     @FXML private Label lblPrioritasKritis;
+    @FXML private Label lblPrioritasKritisTag;
+    @FXML private Label lblPrioritasKritisSub;
     @FXML private Label lblJadwalTerlambat;
+    @FXML private Label lblJadwalTerlambatTag;
+    @FXML private Label lblJadwalTerlambatSub;
     @FXML private Label lblKondisiBaik;
+    @FXML private Label lblKondisiBaikTag;
+    @FXML private Label lblKondisiBaikSub;
+
+    @FXML private Label lblTitleAgendaKonservasi;
+    @FXML private Label lblTitleSebaranKategori;
+    @FXML private Label lblTitleProporsiKondisi;
 
     @FXML private ProgressBar progressTotalStat;
     @FXML private ProgressBar progressKritisStat;
@@ -136,6 +148,7 @@ public class DashboardController {
         setupTableColumns();
         refreshDashboard();
         initHeroCarousel();
+        com.museummate.util.DataSyncManager.registerListener(this::refreshDashboard);
     }
 
     private void setupTableColumns() {
@@ -210,30 +223,59 @@ public class DashboardController {
                 if (spec != null) {
                     lblHeroGreetingTitle.setText("Bidang Kurasi " + spec.getLabel());
                 } else if (terlambat > 0 || kritis > 0) {
-                    lblHeroGreetingTitle.setText("Perlu perhatian segera");
+                    lblHeroGreetingTitle.setText("Selamat Datang, " + userName + "!");
                 } else {
-                    lblHeroGreetingTitle.setText("Status preservasi stabil");
+                    lblHeroGreetingTitle.setText("Selamat Datang, " + userName + "!");
                 }
             }
 
             if (lblHeroGreetingSub != null) {
                 if (spec != null) {
                     lblHeroGreetingSub.setText(stats.totalKoleksi() + " koleksi terdata · " +
-                            (terlambat > 0 ? terlambat + " jadwal perlu tindakan" : "Seluruh jadwal perawatan aman"));
+                            (terlambat > 0 ? terlambat + " jadwal perawatan terlambat" : "Seluruh jadwal perawatan aman"));
                 } else if (terlambat > 0 || kritis > 0) {
-                    lblHeroGreetingSub.setText(terlambat + " jadwal terlambat · " + kritis + " koleksi berprioritas kritis atau tinggi");
+                    lblHeroGreetingSub.setText("Terdapat " + terlambat + " jadwal perawatan terlambat dan " + kritis + " koleksi berstatus prioritas kritis atau tinggi.");
                 } else {
-                    lblHeroGreetingSub.setText("Seluruh koleksi dan jadwal perawatan dalam pemantauan stabil");
+                    lblHeroGreetingSub.setText("Seluruh koleksi dan jadwal perawatan dalam pemantauan stabil.");
                 }
             }
 
-            // Stat Cards
+            // Stat Cards Value
             lblTotalKoleksi.setText(String.valueOf(stats.totalKoleksi()));
             lblPrioritasKritis.setText(String.valueOf(kritis));
             lblJadwalTerlambat.setText(String.valueOf(terlambat));
 
             int baik = stats.perKondisi().getOrDefault(KondisiKoleksi.BAIK, 0);
             lblKondisiBaik.setText(String.valueOf(baik));
+
+            // Stat Cards Tags & Subtitles (Disesuaikan secara dinamis per Role)
+            if (spec != null) {
+                if (lblTotalKoleksiTag != null) lblTotalKoleksiTag.setText("4 KATEGORI");
+                if (lblTotalKoleksiSub != null) lblTotalKoleksiSub.setText("Dalam 4 kategori OOP");
+                if (lblPrioritasKritisTag != null) lblPrioritasKritisTag.setText("MENDESAK");
+                if (lblPrioritasKritisSub != null) lblPrioritasKritisSub.setText("Perlu tindakan segera");
+                if (lblJadwalTerlambatTag != null) lblJadwalTerlambatTag.setText("OVERDUE");
+                if (lblJadwalTerlambatSub != null) lblJadwalTerlambatSub.setText("Melewati batas tanggal");
+                if (lblKondisiBaikTag != null) lblKondisiBaikTag.setText("STABIL");
+                if (lblKondisiBaikSub != null) lblKondisiBaikSub.setText("Stabil di vitrin/galeri");
+
+                if (lblTitleSebaranKategori != null) lblTitleSebaranKategori.setText("Sebaran Koleksi Berdasarkan Kategori");
+                if (lblTitleProporsiKondisi != null) lblTitleProporsiKondisi.setText("Proporsi Kondisi Fisik Terkini");
+                if (lblTitleAgendaKonservasi != null) lblTitleAgendaKonservasi.setText("Agenda Konservasi");
+            } else {
+                if (lblTotalKoleksiTag != null) lblTotalKoleksiTag.setText("4 KATEGORI");
+                if (lblTotalKoleksiSub != null) lblTotalKoleksiSub.setText("Dalam 4 kategori OOP");
+                if (lblPrioritasKritisTag != null) lblPrioritasKritisTag.setText("MENDESAK");
+                if (lblPrioritasKritisSub != null) lblPrioritasKritisSub.setText("Perlu tindakan segera");
+                if (lblJadwalTerlambatTag != null) lblJadwalTerlambatTag.setText("OVERDUE");
+                if (lblJadwalTerlambatSub != null) lblJadwalTerlambatSub.setText("Melewati batas tanggal");
+                if (lblKondisiBaikTag != null) lblKondisiBaikTag.setText("STABIL");
+                if (lblKondisiBaikSub != null) lblKondisiBaikSub.setText("Stabil di vitrin/galeri");
+
+                if (lblTitleSebaranKategori != null) lblTitleSebaranKategori.setText("Sebaran Koleksi Berdasarkan Kategori");
+                if (lblTitleProporsiKondisi != null) lblTitleProporsiKondisi.setText("Proporsi Kondisi Fisik Terkini");
+                if (lblTitleAgendaKonservasi != null) lblTitleAgendaKonservasi.setText("Agenda Konservasi");
+            }
 
             // Kategori Breakdown with Progress Bars
             int total = stats.totalKoleksi() > 0 ? stats.totalKoleksi() : 1;
@@ -245,6 +287,8 @@ public class DashboardController {
             int lukisan = stats.perKategori().getOrDefault(KategoriKoleksi.LUKISAN, 0);
             int artefak = stats.perKategori().getOrDefault(KategoriKoleksi.ARTEFAK, 0);
             int fosil = stats.perKategori().getOrDefault(KategoriKoleksi.FOSIL, 0);
+            int totalMuseum = naskah + lukisan + artefak + fosil;
+            if (totalMuseum == 0) totalMuseum = 1;
 
             if (spec != null) {
                 lblNaskahCount.setText(spec == KategoriKoleksi.NASKAH ? naskah + " item (100% Tanggung Jawab)" : "- (Bukan Bidang)");
@@ -257,15 +301,15 @@ public class DashboardController {
                 if (progressArtefak != null) progressArtefak.setProgress(spec == KategoriKoleksi.ARTEFAK ? 1.0 : 0.0);
                 if (progressFosil != null) progressFosil.setProgress(spec == KategoriKoleksi.FOSIL ? 1.0 : 0.0);
             } else {
-                lblNaskahCount.setText(naskah + " item (" + (naskah * 100 / total) + "%)");
-                lblLukisanCount.setText(lukisan + " item (" + (lukisan * 100 / total) + "%)");
-                lblArtefakCount.setText(artefak + " item (" + (artefak * 100 / total) + "%)");
-                lblFosilCount.setText(fosil + " item (" + (fosil * 100 / total) + "%)");
+                lblNaskahCount.setText(naskah + " item (" + (naskah * 100 / totalMuseum) + "%)");
+                lblLukisanCount.setText(lukisan + " item (" + (lukisan * 100 / totalMuseum) + "%)");
+                lblArtefakCount.setText(artefak + " item (" + (artefak * 100 / totalMuseum) + "%)");
+                lblFosilCount.setText(fosil + " item (" + (fosil * 100 / totalMuseum) + "%)");
 
-                if (progressNaskah != null) progressNaskah.setProgress((double) naskah / total);
-                if (progressLukisan != null) progressLukisan.setProgress((double) lukisan / total);
-                if (progressArtefak != null) progressArtefak.setProgress((double) artefak / total);
-                if (progressFosil != null) progressFosil.setProgress((double) fosil / total);
+                if (progressNaskah != null) progressNaskah.setProgress((double) naskah / totalMuseum);
+                if (progressLukisan != null) progressLukisan.setProgress((double) lukisan / totalMuseum);
+                if (progressArtefak != null) progressArtefak.setProgress((double) artefak / totalMuseum);
+                if (progressFosil != null) progressFosil.setProgress((double) fosil / totalMuseum);
             }
 
             // Kondisi Breakdown with Progress Bars
@@ -453,7 +497,11 @@ public class DashboardController {
 
     @FXML
     public void handleBukaPrioritas() {
-        switchView("/com/museummate/view/prioritas_view.fxml");
+        if (MainLayoutController.getInstance() != null) {
+            MainLayoutController.getInstance().showPrioritas();
+        } else {
+            switchView("/com/museummate/view/prioritas_view.fxml");
+        }
     }
 
     @FXML
@@ -462,40 +510,64 @@ public class DashboardController {
             AlertHelper.showWarning("Akses Ditolak", "Kelola Jadwal Perawatan hanya dapat diakses oleh Administrator (UC-04).");
             return;
         }
-        switchView("/com/museummate/view/jadwal_view.fxml");
+        if (MainLayoutController.getInstance() != null) {
+            MainLayoutController.getInstance().showJadwal();
+        } else {
+            switchView("/com/museummate/view/jadwal_view.fxml");
+        }
     }
 
     @FXML
     public void handleBukaCatatPemeriksaan() {
-        switchView("/com/museummate/view/pemeriksaan_view.fxml");
+        if (MainLayoutController.getInstance() != null) {
+            MainLayoutController.getInstance().showPemeriksaan();
+        } else {
+            switchView("/com/museummate/view/pemeriksaan_view.fxml");
+        }
     }
 
     @FXML
     public void handleAgendaSemuaClick() {
-        if (SessionManager.getInstance().isAdmin()) {
-            switchView("/com/museummate/view/jadwal_view.fxml");
+        if (MainLayoutController.getInstance() != null) {
+            if (SessionManager.getInstance().isAdmin()) {
+                MainLayoutController.getInstance().showJadwal();
+            } else {
+                MainLayoutController.getInstance().showNotifikasi();
+            }
         } else {
-            switchView("/com/museummate/view/notifikasi_view.fxml");
+            if (SessionManager.getInstance().isAdmin()) {
+                switchView("/com/museummate/view/jadwal_view.fxml");
+            } else {
+                switchView("/com/museummate/view/notifikasi_view.fxml");
+            }
         }
     }
 
     @FXML
     public void handleBukaPemeriksaan() {
-        if (SessionManager.getInstance().isAdmin()) {
-            AlertHelper.showWarning("Akses Ditolak", "Catat & Riwayat Pemeriksaan Fisik hanya untuk Konservator (UC-06 & UC-07).");
-            return;
+        if (MainLayoutController.getInstance() != null) {
+            MainLayoutController.getInstance().showPemeriksaan();
+        } else {
+            switchView("/com/museummate/view/pemeriksaan_view.fxml");
         }
-        switchView("/com/museummate/view/pemeriksaan_view.fxml");
     }
 
     @FXML
     public void handleBukaKoleksi() {
-        switchView("/com/museummate/view/koleksi_view.fxml");
+        if (MainLayoutController.getInstance() != null) {
+            MainLayoutController.getInstance().showKoleksi();
+        } else {
+            switchView("/com/museummate/view/koleksi_view.fxml");
+        }
     }
 
     @FXML
     public void handleBukaNotifikasi() {
-        switchView("/com/museummate/view/notifikasi_view.fxml");
+        if (MainLayoutController.getInstance() != null) {
+            MainLayoutController.getInstance().showNotifikasi();
+        } else {
+            switchView("/com/museummate/view/notifikasi_view.fxml");
+        }
     }
 
     @FXML

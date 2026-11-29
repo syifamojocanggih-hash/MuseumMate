@@ -134,6 +134,7 @@ public class TambahJadwalController {
             com.museummate.service.LogAktivitasService.catat("TAMBAH", "jadwal_perawatan", 
                     "Menambahkan jadwal perawatan untuk " + selected.getKodeRegistrasi() + " (" + selected.getNama() + "): " + kegiatan.trim());
             AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil disimpan.");
+            com.museummate.util.DataSyncManager.notifyDataChanged();
 
             if (onSuccessCallback != null) {
                 onSuccessCallback.run();

@@ -63,6 +63,7 @@ public class KoleksiController {
     @FXML private Button btnUploadFoto;
 
     @FXML private TableView<Koleksi> tableKoleksi;
+    @FXML private TableColumn<Koleksi, String> colFoto;
     @FXML private TableColumn<Koleksi, String> colKode;
     @FXML private TableColumn<Koleksi, String> colNama;
     @FXML private TableColumn<Koleksi, String> colKategori;
@@ -93,6 +94,7 @@ public class KoleksiController {
 
     private final KoleksiService koleksiService = new KoleksiService();
     private final ObservableList<Koleksi> dataList = FXCollections.observableArrayList();
+    private final java.util.Map<String, Image> imageCache = new java.util.concurrent.ConcurrentHashMap<>();
 
     @FXML
     public void initialize() {
@@ -100,6 +102,7 @@ public class KoleksiController {
         setupFilterControls();
         setupTableColumns();
         loadDataKoleksi();
+        com.museummate.util.DataSyncManager.registerListener(this::loadDataKoleksi);
     }
 
     private void setupRoleAccess() {
@@ -159,6 +162,48 @@ public class KoleksiController {
     }
 
     private void setupTableColumns() {
+        if (colFoto != null) {
+            colFoto.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFotoPath()));
+            colFoto.setCellFactory(col -> new TableCell<>() {
+                private final ImageView iv = new ImageView();
+                private final StackPane box = new StackPane(iv);
+
+                {
+                    iv.setFitWidth(38);
+                    iv.setFitHeight(38);
+                    iv.setPreserveRatio(true);
+                    iv.setSmooth(true);
+                    javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(38, 38);
+                    clip.setArcWidth(8);
+                    clip.setArcHeight(8);
+                    iv.setClip(clip);
+                    box.setStyle("-fx-background-color: #f1f5f9; -fx-background-radius: 6px;");
+                    box.setAlignment(Pos.CENTER);
+                    setAlignment(Pos.CENTER);
+                }
+
+                @Override
+                protected void updateItem(String path, boolean empty) {
+                    super.updateItem(path, empty);
+                    if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                        setText(null);
+                        setGraphic(null);
+                    } else {
+                        setText(null);
+                        Image img = muatGambar(path);
+                        if (img != null) {
+                            iv.setImage(img);
+                            setGraphic(box);
+                        } else {
+                            Label lbl = new Label("🏛️");
+                            lbl.setStyle("-fx-font-size: 15px; -fx-opacity: 0.6;");
+                            setGraphic(lbl);
+                        }
+                    }
+                }
+            });
+        }
+
         colKode.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getKodeRegistrasi()));
         colNama.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNama()));
         colKategori.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getKategori().getLabel()));
@@ -377,7 +422,10 @@ public class KoleksiController {
 
             CatatPemeriksaanController controller = loader.getController();
             controller.setKoleksiTarget(koleksi);
-            controller.setOnSuccessCallback(this::loadDataKoleksi);
+            controller.setOnSuccessCallback(() -> {
+                loadDataKoleksi();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
 
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Catat Pemeriksaan Fisik");
@@ -397,7 +445,10 @@ public class KoleksiController {
 
             TambahJadwalController controller = loader.getController();
             controller.setKoleksiTarget(koleksi);
-            controller.setOnSuccessCallback(this::loadDataKoleksi);
+            controller.setOnSuccessCallback(() -> {
+                loadDataKoleksi();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
 
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Tambah Rencana Perawatan");
@@ -482,6 +533,7 @@ public class KoleksiController {
                             "Menghapus koleksi: " + selected.getKodeRegistrasi() + " - " + selected.getNama());
                     AlertHelper.showInfo("Sukses", "Data koleksi berhasil dihapus.");
                     loadDataKoleksi();
+                    com.museummate.util.DataSyncManager.notifyDataChanged();
                 } else {
                     AlertHelper.showError("Gagal", "Koleksi tidak dapat dihapus.");
                 }
@@ -527,6 +579,7 @@ public class KoleksiController {
                 String savedPath = "uploads/koleksi/" + newFileName;
                 koleksiService.updateFotoPath(selected.getIdKoleksi(), savedPath);
                 selected.setFotoPath(savedPath);
+                imageCache.remove(savedPath);
 
                 com.museummate.service.LogAktivitasService.catat(
                         "UNGGAH_FOTO", "koleksi",
@@ -536,6 +589,7 @@ public class KoleksiController {
                 AlertHelper.showInfo("Unggah Berhasil", "Foto benda koleksi berhasil diperbarui.");
                 tableKoleksi.refresh();
                 updateSidePreview(selected);
+                com.museummate.util.DataSyncManager.notifyDataChanged();
             } catch (Exception e) {
                 AlertHelper.showError("Gagal Mengunggah", "Terjadi kesalahan saat mengunggah foto: " + e.getMessage());
             }
@@ -546,20 +600,29 @@ public class KoleksiController {
         if (fotoPath == null || fotoPath.trim().isEmpty()) {
             return null;
         }
+        if (imageCache.containsKey(fotoPath)) {
+            return imageCache.get(fotoPath);
+        }
         try {
             File localFile = new File(fotoPath);
             if (localFile.exists() && localFile.isFile()) {
-                return new Image(localFile.toURI().toString());
+                Image img = new Image(localFile.toURI().toString());
+                imageCache.put(fotoPath, img);
+                return img;
             }
             String resourcePath = fotoPath.startsWith("/") ? fotoPath : "/" + fotoPath;
             var is = getClass().getResourceAsStream(resourcePath);
             if (is != null) {
-                return new Image(is);
+                Image img = new Image(is);
+                imageCache.put(fotoPath, img);
+                return img;
             }
             String imgPath = "/com/museummate/images/" + fotoPath.replaceFirst("^images/", "").replaceFirst("^com/museummate/images/", "");
             var is2 = getClass().getResourceAsStream(imgPath);
             if (is2 != null) {
-                return new Image(is2);
+                Image img = new Image(is2);
+                imageCache.put(fotoPath, img);
+                return img;
             }
         } catch (Exception ignored) {
         }
@@ -705,7 +768,10 @@ public class KoleksiController {
 
             KoleksiFormController controller = loader.getController();
             controller.setKoleksi(koleksiToEdit);
-            controller.setOnSuccessCallback(this::loadDataKoleksi);
+            controller.setOnSuccessCallback(() -> {
+                loadDataKoleksi();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
 
             Stage dialogStage = new Stage();
             dialogStage.setTitle(koleksiToEdit == null ? "Tambah Koleksi Baru" : "Ubah Data Koleksi");

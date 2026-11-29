@@ -249,6 +249,8 @@ public class KoleksiFormController {
                 AlertHelper.showInfo("Sukses", "Koleksi baru berhasil disimpan.");
             }
 
+            com.museummate.util.DataSyncManager.notifyDataChanged();
+
             if (onSuccessCallback != null) {
                 onSuccessCallback.run();
             }

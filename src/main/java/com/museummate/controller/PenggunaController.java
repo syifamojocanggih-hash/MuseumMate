@@ -250,18 +250,26 @@ public class PenggunaController {
         cmbPeran.setValue(toEdit != null ? toEdit.getPeran() : PeranPengguna.KONSERVATOR);
 
         ComboBox<String> cmbSpesialisasi = new ComboBox<>();
-        cmbSpesialisasi.getItems().addAll("SEMUA", "ARTEFAK", "NASKAH", "LUKISAN", "FOSIL");
-        cmbSpesialisasi.setValue(toEdit != null && toEdit.getSpesialisasi() != null ? toEdit.getSpesialisasi() : "SEMUA");
+        cmbSpesialisasi.getItems().addAll("ARTEFAK", "NASKAH", "LUKISAN", "FOSIL");
+        cmbSpesialisasi.setValue(toEdit != null && toEdit.getSpesialisasi() != null && !"SEMUA".equalsIgnoreCase(toEdit.getSpesialisasi()) 
+                ? toEdit.getSpesialisasi() : "ARTEFAK");
+
         if (cmbPeran.getValue() == PeranPengguna.ADMIN) {
+            if (!cmbSpesialisasi.getItems().contains("SEMUA")) cmbSpesialisasi.getItems().add(0, "SEMUA");
             cmbSpesialisasi.setValue("SEMUA");
             cmbSpesialisasi.setDisable(true);
         }
 
         cmbPeran.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal == PeranPengguna.ADMIN) {
+                if (!cmbSpesialisasi.getItems().contains("SEMUA")) cmbSpesialisasi.getItems().add(0, "SEMUA");
                 cmbSpesialisasi.setValue("SEMUA");
                 cmbSpesialisasi.setDisable(true);
             } else {
+                cmbSpesialisasi.getItems().remove("SEMUA");
+                if (cmbSpesialisasi.getValue() == null || "SEMUA".equalsIgnoreCase(cmbSpesialisasi.getValue())) {
+                    cmbSpesialisasi.setValue("ARTEFAK");
+                }
                 cmbSpesialisasi.setDisable(false);
             }
         });

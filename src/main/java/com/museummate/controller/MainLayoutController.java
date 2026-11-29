@@ -59,12 +59,21 @@ public class MainLayoutController {
 
     @FXML private StackPane contentArea;
 
+    private static MainLayoutController instance;
+
+    public static MainLayoutController getInstance() {
+        return instance;
+    }
+
     private Button activeButton;
     private final com.museummate.service.JadwalService jadwalService = new com.museummate.service.JadwalService();
     private Popup notifPopup;
 
     @FXML
     public void initialize() {
+        instance = this;
+        com.museummate.util.DataSyncManager.registerListener(this::updateNotifikasiBadge);
+
         Pengguna user = SessionManager.getInstance().getCurrentUser();
         if (user != null) {
             if (lblNamaPengguna != null) lblNamaPengguna.setText(user.getNamaLengkap());
@@ -79,7 +88,8 @@ public class MainLayoutController {
 
             // Penyesuaian hak akses berdasarkan Use Case Diagram & Deskripsi Use Case:
             // Admin Saja: Kelola Jadwal Perawatan (UC-04), Kelola Pengguna (UC-05), Log Audit (UC-13)
-            // Konservator Saja: Catat Pemeriksaan (UC-06) & Lihat Riwayat Pemeriksaan (UC-07)
+            // Konservator: Catat Pemeriksaan (UC-06)
+            // Admin & Konservator: Lihat Riwayat Pemeriksaan (UC-07)
             boolean isAdmin = user.isAdmin();
             boolean isKonservator = SessionManager.getInstance().isKonservator();
 
@@ -92,8 +102,15 @@ public class MainLayoutController {
             btnNavJadwal.setVisible(isAdmin);
             btnNavJadwal.setManaged(isAdmin);
 
-            btnNavPemeriksaan.setVisible(isKonservator);
-            btnNavPemeriksaan.setManaged(isKonservator);
+            // Pemeriksaan: Admin & Konservator dapat melihat Riwayat Pemeriksaan (UC-07).
+            // Admin melihat "Riwayat Pemeriksaan", Konservator melihat "Catat Pemeriksaan" (UC-06).
+            btnNavPemeriksaan.setVisible(true);
+            btnNavPemeriksaan.setManaged(true);
+            if (isAdmin) {
+                btnNavPemeriksaan.setText("Riwayat Pemeriksaan");
+            } else {
+                btnNavPemeriksaan.setText("Catat Pemeriksaan");
+            }
         }
 
         if (lblTanggalHariIni != null) {
@@ -331,10 +348,6 @@ public class MainLayoutController {
 
     @FXML
     public void showPemeriksaan() {
-        if (!SessionManager.getInstance().isKonservator()) {
-            AlertHelper.showWarning("Akses Ditolak", "Fitur Catat & Riwayat Pemeriksaan Fisik hanya untuk Konservator (UC-06 & UC-07).");
-            return;
-        }
         setActiveNav(btnNavPemeriksaan);
         loadView("/com/museummate/view/pemeriksaan_view.fxml");
         updateNotifikasiBadge();

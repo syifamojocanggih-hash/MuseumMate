@@ -99,19 +99,34 @@ public class DatabaseConnection {
                             "(6, 'konservator_fosil', '$2a$10$EpwndmY6IelLsj9hUCFR1e9v5j7CvB2Ao/LJm0v0kVNO/Jek9EIbe', 'Dr. Bambang (Konservator Fosil & Geologi)', 'KONSERVATOR', 'FOSIL', 1)");
                 } catch (SQLException ignored) {}
 
-                // Tautkan foto fisik default ke koleksi utama Siola jika belum diatur
+                // Hapus akun konservator umum jika ada (Amanda Eka / username 'konservator'), alihkan pemeriksaan ke kurator kategori
                 try {
-                    stmt.executeUpdate("UPDATE koleksi SET foto_path = '/com/museummate/images/siola_exhibition.jpg' WHERE kode_registrasi = 'SIOLA-ART-001' AND (foto_path IS NULL OR foto_path = '')");
-                    stmt.executeUpdate("UPDATE koleksi SET foto_path = '/com/museummate/images/siola_slide3_rempah.jpg' WHERE kode_registrasi = 'SIOLA-ART-005' AND (foto_path IS NULL OR foto_path = '')");
-                    stmt.executeUpdate("UPDATE koleksi SET foto_path = '/com/museummate/images/siola_slide2_topeng.jpg' WHERE kode_registrasi = 'SIOLA-ART-049' AND (foto_path IS NULL OR foto_path = '')");
-                    stmt.executeUpdate("UPDATE koleksi SET foto_path = '/com/museummate/images/siola_slide1_ordelama.jpg' WHERE kode_registrasi = 'SIOLA-NSK-001' AND (foto_path IS NULL OR foto_path = '')");
-                    stmt.executeUpdate("UPDATE koleksi SET foto_path = '/com/museummate/images/siola_banner_2.jpg' WHERE kode_registrasi = 'SIOLA-LUK-001' AND (foto_path IS NULL OR foto_path = '')");
-                    stmt.executeUpdate("UPDATE koleksi SET foto_path = '/com/museummate/images/siola_banner_3.jpg' WHERE kode_registrasi = 'SIOLA-FOS-001' AND (foto_path IS NULL OR foto_path = '')");
+                    stmt.executeUpdate(
+                            "UPDATE pemeriksaan p " +
+                            "JOIN koleksi k ON p.id_koleksi = k.id_koleksi " +
+                            "SET p.id_pengguna = CASE k.kategori " +
+                            "    WHEN 'ARTEFAK' THEN 3 " +
+                            "    WHEN 'NASKAH' THEN 4 " +
+                            "    WHEN 'LUKISAN' THEN 5 " +
+                            "    WHEN 'FOSIL' THEN 6 " +
+                            "    ELSE 3 " +
+                            "END " +
+                            "WHERE p.id_pengguna = 2");
+
+                    stmt.executeUpdate("UPDATE log_aktivitas SET id_pengguna = NULL WHERE id_pengguna = 2");
+                    stmt.executeUpdate("DELETE FROM pengguna WHERE username = 'konservator' OR (peran = 'KONSERVATOR' AND spesialisasi = 'SEMUA')");
                 } catch (SQLException ignored) {}
+
+                // Tautkan foto fisik autentik ke seluruh 335 koleksi Museum Siola
+                try {
+                    executeSqlScript(conn, "/db/update_koleksi_photos.sql");
+                } catch (Exception e) {
+                    System.err.println("Sinkronisasi foto koleksi: " + e.getMessage());
+                }
 
                 // Pastikan akun bawaan memiliki hash BCrypt yang valid
                 stmt.executeUpdate("UPDATE pengguna SET password_hash = '$2a$10$X5n4R/yuL10Mh.BtxxXctOO05edLPDZ6ofQDEZyBTxkLud2ObNzRC' WHERE username = 'admin'");
-                stmt.executeUpdate("UPDATE pengguna SET password_hash = '$2a$10$EpwndmY6IelLsj9hUCFR1e9v5j7CvB2Ao/LJm0v0kVNO/Jek9EIbe' WHERE username IN ('konservator', 'konservator_artefak', 'konservator_naskah', 'konservator_lukisan', 'konservator_fosil')");
+                stmt.executeUpdate("UPDATE pengguna SET password_hash = '$2a$10$EpwndmY6IelLsj9hUCFR1e9v5j7CvB2Ao/LJm0v0kVNO/Jek9EIbe' WHERE username IN ('konservator_artefak', 'konservator_naskah', 'konservator_lukisan', 'konservator_fosil')");
                 
                 // Pastikan tabel log_aktivitas (PRD F10) dibuat jika database sudah ada sebelumnya
                 ResultSet rsLog = stmt.executeQuery("SHOW TABLES LIKE 'log_aktivitas'");

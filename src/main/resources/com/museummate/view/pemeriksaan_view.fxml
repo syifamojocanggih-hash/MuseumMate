@@ -11,10 +11,10 @@
     <!-- Header Section -->
     <HBox alignment="CENTER_LEFT" spacing="16">
         <VBox spacing="3" HBox.hgrow="ALWAYS">
-            <Label text="Pencatatan Pemeriksaan &amp; Riwayat Konservasi" styleClass="page-title" />
-            <Label text="Pemeriksaan berkala fisik koleksi museum. Setiap catatan baru otomatis memperbarui kondisi terkini koleksi terkait." styleClass="page-subtitle" />
+            <Label fx:id="lblPageTitle" text="Pencatatan Pemeriksaan &amp; Riwayat Konservasi" styleClass="page-title" />
+            <Label fx:id="lblPageSubtitle" text="Pemeriksaan berkala fisik koleksi museum. Setiap catatan baru otomatis memperbarui kondisi terkini koleksi terkait." styleClass="page-subtitle" />
         </VBox>
-        <Button text="+ Catat Pemeriksaan Baru" onAction="#handleBukaFormCatat" styleClass="btn-primary" />
+        <Button fx:id="btnBukaCatat" text="+ Catat Pemeriksaan Baru" onAction="#handleBukaFormCatat" styleClass="btn-primary" />
     </HBox>
 
     <!-- Filter by Collection Box -->

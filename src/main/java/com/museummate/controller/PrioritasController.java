@@ -60,6 +60,7 @@ public class PrioritasController {
         setupRoleAccess();
         setupTableColumns();
         loadDataPrioritas();
+        com.museummate.util.DataSyncManager.registerListener(this::loadDataPrioritas);
     }
 
     private void setupRoleAccess() {

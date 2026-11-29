@@ -119,11 +119,42 @@ public class PenggunaDAO {
     }
 
     public boolean delete(int id) throws SQLException {
+        String updateLog = "UPDATE log_aktivitas SET id_pengguna = NULL WHERE id_pengguna = ?";
+        String updatePem = "UPDATE pemeriksaan p " +
+                           "JOIN koleksi k ON p.id_koleksi = k.id_koleksi " +
+                           "SET p.id_pengguna = CASE k.kategori " +
+                           "    WHEN 'ARTEFAK' THEN 3 " +
+                           "    WHEN 'NASKAH' THEN 4 " +
+                           "    WHEN 'LUKISAN' THEN 5 " +
+                           "    WHEN 'FOSIL' THEN 6 " +
+                           "    ELSE 1 " +
+                           "END " +
+                           "WHERE p.id_pengguna = ?";
         String sql = "DELETE FROM pengguna WHERE id_pengguna = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            return ps.executeUpdate() > 0;
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement psLog = conn.prepareStatement(updateLog)) {
+                    psLog.setInt(1, id);
+                    psLog.executeUpdate();
+                }
+                try (PreparedStatement psPem = conn.prepareStatement(updatePem)) {
+                    psPem.setInt(1, id);
+                    psPem.executeUpdate();
+                }
+                int affected;
+                try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                    ps.setInt(1, id);
+                    affected = ps.executeUpdate();
+                }
+                conn.commit();
+                return affected > 0;
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
         }
     }
 

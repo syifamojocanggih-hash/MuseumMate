@@ -232,6 +232,7 @@ public class CatatPemeriksaanController {
                     "Mencatat pemeriksaan koleksi: " + selected.getKodeRegistrasi() + " - " + selected.getNama() + 
                     " (Kondisi baru: " + kondisi.getLabel() + ", Bukti foto: " + destFile.getName() + ")");
             AlertHelper.showInfo("Sukses", "Pemeriksaan dan foto bukti berhasil dicatat dan kondisi koleksi telah diperbarui.");
+            com.museummate.util.DataSyncManager.notifyDataChanged();
 
             if (onSuccessCallback != null) {
                 onSuccessCallback.run();

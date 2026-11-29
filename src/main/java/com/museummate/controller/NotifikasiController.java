@@ -50,8 +50,18 @@ public class NotifikasiController {
 
     @FXML
     public void initialize() {
+        setupRoleAccess();
         setupTableColumns();
         loadNotifikasiData();
+        com.museummate.util.DataSyncManager.registerListener(this::loadNotifikasiData);
+    }
+
+    private void setupRoleAccess() {
+        boolean isAdmin = SessionManager.getInstance().isAdmin();
+        if (btnTandaiSelesai != null) {
+            btnTandaiSelesai.setVisible(isAdmin);
+            btnTandaiSelesai.setManaged(isAdmin);
+        }
     }
 
     private void setupTableColumns() {
@@ -139,6 +149,10 @@ public class NotifikasiController {
 
     @FXML
     public void handleTandaiSelesai() {
+        if (!SessionManager.getInstance().isAdmin()) {
+            AlertHelper.showWarning("Akses Ditolak", "Kelola Jadwal Perawatan hanya dapat dilakukan oleh Administrator (UC-04).");
+            return;
+        }
         JadwalPerawatan selected = tableNotifikasi.getSelectionModel().getSelectedItem();
         if (selected == null) {
             AlertHelper.showWarning("Peringatan", "Pilih salah satu jadwal yang ingin ditandai selesai.");
@@ -151,6 +165,7 @@ public class NotifikasiController {
                     "Menandai SELESAI jadwal perawatan lewat menu notifikasi ID #" + selected.getIdJadwal() + " (" + selected.getNamaKoleksi() + ")");
             AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil diselesaikan dan dihapus dari daftar notifikasi.");
             loadNotifikasiData();
+            com.museummate.util.DataSyncManager.notifyDataChanged();
         } catch (SQLException e) {
             AlertHelper.showError("Kesalahan", "Gagal memperbarui status: " + e.getMessage());
         }
