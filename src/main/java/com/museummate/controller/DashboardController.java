@@ -403,8 +403,9 @@ public class DashboardController {
             }
         }
 
-        // Subsequent items -> boxUpcomingList
-        for (int i = 1; i < list.size(); i++) {
+        // Subsequent items -> boxUpcomingList (maksimal 3 total: 1 featured + 2 item berikutnya)
+        int maxDisplay = Math.min(list.size(), 3);
+        for (int i = 1; i < maxDisplay; i++) {
             JadwalPerawatan j = list.get(i);
             VBox itemCard = new VBox(4);
             itemCard.getStyleClass().add("agenda-item-card");
@@ -433,6 +434,17 @@ public class DashboardController {
 
             itemCard.getChildren().addAll(topRow, lblKeg, lblKol);
             boxUpcomingList.getChildren().add(itemCard);
+        }
+
+        if (list.size() > 3) {
+            int remaining = list.size() - 3;
+            javafx.scene.control.Button btnLihatSemua = new javafx.scene.control.Button(
+                    "Klik untuk melihat semua (" + remaining + " lainnya)");
+            btnLihatSemua.setMaxWidth(Double.MAX_VALUE);
+            btnLihatSemua.getStyleClass().add("btn-secondary");
+            btnLihatSemua.setStyle("-fx-font-size: 11.5px; -fx-font-weight: 700; -fx-text-fill: #1a2744; -fx-padding: 8px 12px;");
+            btnLihatSemua.setOnAction(e -> handleAgendaSemuaClick());
+            boxUpcomingList.getChildren().add(btnLihatSemua);
         }
     }
 

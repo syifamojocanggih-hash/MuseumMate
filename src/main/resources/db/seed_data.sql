@@ -749,9 +749,24 @@ INSERT INTO pemeriksaan (id_koleksi, id_pengguna, tanggal_pemeriksaan, kondisi_h
 INSERT INTO jadwal_perawatan (id_koleksi, tanggal_rencana, kegiatan, keterangan, status) VALUES
 -- Overdue untuk demonstrasi fitur F5
 (46, DATE_SUB(CURDATE(), INTERVAL 8 DAY), 'Konservasi Kayu Mahoni dan Tuts Gading Grand Piano 1895', 'Jadwal melewati batas target, prioritas tinggi untuk penanganan kayu getas.', 'DIRENCANAKAN'),
--- Mendatang
+-- Mendatang (Jadwal Rutin Konservasi 4 Kategori)
 (87, DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Laminasi Kertas Jepang pada Lembaran Dodenregister Peneleh', 'Pengerjaan sterilisasi di laboratorium kuratorial.', 'DIRENCANAKAN'),
-(1, DATE_ADD(CURDATE(), INTERVAL 15 DAY), 'Aplikasi Rust Converter pada Roda Pasak Brankas Whiteaway Laidlaw', 'Perawatan mekanik berkala roda kombinasi baja.', 'DIRENCANAKAN');
+(1, DATE_ADD(CURDATE(), INTERVAL 15 DAY), 'Aplikasi Rust Converter pada Roda Pasak Brankas Whiteaway Laidlaw', 'Perawatan mekanik berkala roda kombinasi baja.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-NUM-191' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 1 DAY), 'Penggantian Silika Gel & Kontrol RH Vitrin Numismatik', 'Menjaga kelembaban relatif 45-50% pada lemari display uang kertas 1957.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-LUK-001' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 2 DAY), 'Pembersihan Debu Mikrofiber & Cek Pigura Kayu Jati', 'Pembersihan kering permukaan kanvas dan inspeksi rayap pada bingkai prada emas.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-LUK-003' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'Inspeksi Lapisan Pernis Damar & Retak Seribu (Craquelure)', 'Pemantauan stabilitas lapisan cat minyak dan kondisi kanvas di galeri utama.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-NSK-017' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 5 DAY), 'Pengecekan Vitrin UV Filter & Penyerap Asam (Acid-Free Folder)', 'Perawatan rutin mingguan manuskrip kertas asli untuk mencegah penguningan.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-NSK-023' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 6 DAY), 'Konsolidasi Tepi Peta & Pengukuran Kelembaban Ruang Arsip', 'Pengecekan rutin kertas kartografi kolonial berskala 1:10.000 pada suhu 20-22°C.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-NSK-001' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 10 DAY), 'Pelapisan Ulang Paraloid B-72 & Anti-Korosi Lempeng Tembaga', 'Perlindungan permukaan inskripsi huruf Kawi dari oksidasi udara lembab.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-015' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 12 DAY), 'Pengecekan Tekanan Ban, Rangka Besi & Cat Armada Damkar 1982', 'Perawatan mekanik bulanan koleksi transportasi berat di Hall Utama Siola.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-060' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 14 DAY), 'Fumigasi Preventif & Aerasi Koleksi Tekstil Batik Tulis', 'Pencegahan ngengat dan jamur pada serat kain katun motif Kenthongan.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-049' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 18 DAY), 'Pembersihan Kuas Halus & Pemeriksaan Struktur Kayu Wayang Potehi', 'Perawatan rutin boneka kayu dan kostum sulam koleksi klenteng Surabaya.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-FOS-001' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 21 DAY), 'Inspeksi Penggaraman (Efflorescence) & Kelembaban Vitrin Fosil', 'Pemantauan mikro-iklim spesimen cangkang kerang purba Delta Kalimas.', 'DIRENCANAKAN'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-FOS-004' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 25 DAY), 'Kalibrasi Termohigrometer & Pembersihan Spesimen Kayu Membatu', 'Pengecekan kestabilan alas penyangga dan kebersihan debu fosil aluvial.', 'DIRENCANAKAN'),
+-- Riwayat Selesai
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-NUM-053' LIMIT 1), DATE_SUB(CURDATE(), INTERVAL 14 DAY), 'Pembersihan Koin Perak Gulden dengan Etanol & Penyimpanan Kapsul Bebas PVC', 'Jadwal rutin bulanan numismatik selesai dilaksanakan oleh tim konservasi.', 'SELESAI'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-037' LIMIT 1), DATE_SUB(CURDATE(), INTERVAL 20 DAY), 'Pelumasan Engkol Kayu & Pembersihan Bakelit Telepon PTT 1920', 'Pembersihan karat ringan bagian logam dan pelapisan lilin mikrokristalin.', 'SELESAI'),
+((SELECT id_koleksi FROM koleksi WHERE kode_registrasi = 'SIOLA-ART-035' LIMIT 1), DATE_SUB(CURDATE(), INTERVAL 28 DAY), 'Pembersihan Mekanik Tuts & Pelumasan Tuas Mesin Ketik Underwood No. 5', 'Perawatan berkala triwulanan perangkat administrasi Gemeente Soerabaia.', 'SELESAI');
 
 -- 6. Seed Log Audit Aktivitas Pengguna (PRD F10 / UC-13)
 INSERT INTO log_aktivitas (id_pengguna, jenis_aksi, tabel_terkait, keterangan, waktu) VALUES
