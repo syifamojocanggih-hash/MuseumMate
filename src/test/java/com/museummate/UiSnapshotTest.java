@@ -93,5 +93,6 @@ public class UiSnapshotTest {
         captureFxml("/com/museummate/view/notifikasi_view.fxml", "snapshot_notifikasi_view.png", 1100, 700);
         captureFxml("/com/museummate/view/prioritas_view.fxml", "snapshot_prioritas_view.png", 1100, 700);
         captureFxml("/com/museummate/view/koleksi_view.fxml", "snapshot_koleksi_view.png", 1150, 720);
+        captureFxml("/com/museummate/view/jadwal_view.fxml", "snapshot_jadwal_view.png", 1150, 720);
     }
 }

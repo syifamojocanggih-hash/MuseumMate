@@ -190,6 +190,21 @@
     -fx-padding: 8px;
 }
 
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 8px 0 0 0;
+    -fx-hgap: 16px;
+    -fx-vgap: 6px;
+    -fx-alignment: CENTER;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #2c3545;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
 .chart-title {
     -fx-font-family: "Playfair Display", "Fraunces", "Georgia", serif;
     -fx-font-size: 14px;

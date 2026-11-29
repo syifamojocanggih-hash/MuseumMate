@@ -109,12 +109,12 @@ public class LoginController {
         // Init dropdown spesialisasi konservator
         if (cmbSpesialisasiKonservator != null) {
             cmbSpesialisasiKonservator.setItems(FXCollections.observableArrayList(
-                    "🏺 Artefak & Senjata",
-                    "📜 Naskah Kuno",
-                    "🎨 Lukisan Seni",
-                    "🦴 Fosil & Paleontologi"
+                    "Artefak & Senjata",
+                    "Naskah Kuno",
+                    "Lukisan Seni",
+                    "Fosil & Paleontologi"
             ));
-            cmbSpesialisasiKonservator.setValue("🏺 Artefak & Senjata");
+            cmbSpesialisasiKonservator.setValue("Artefak & Senjata");
             cmbSpesialisasiKonservator.valueProperty().addListener((obs, oldVal, newVal) -> {
                 if (newVal != null) {
                     if (newVal.contains("Naskah")) selectedSpec = "NASKAH";

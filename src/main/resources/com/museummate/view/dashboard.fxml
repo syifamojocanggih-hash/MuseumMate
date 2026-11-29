@@ -103,7 +103,7 @@
                                style="-fx-font-size: 12px; -fx-text-fill: #64748b;" wrapText="true" />
                     </VBox>
                 </HBox>
-                <LineChart fx:id="chartTrenKondisi" prefHeight="250.0" legendSide="TOP" animated="false">
+                <LineChart fx:id="chartTrenKondisi" prefHeight="230.0" legendVisible="false" animated="false">
                     <xAxis>
                         <CategoryAxis fx:id="axisXWaktu" label="Periode Bulan Pemeriksaan" />
                     </xAxis>
@@ -112,6 +112,25 @@
                                     lowerBound="1.0" upperBound="4.0" tickUnit="0.5" autoRanging="false" />
                     </yAxis>
                 </LineChart>
+                <!-- Custom Single-Row Legend below Periode Bulan Pemeriksaan -->
+                <HBox alignment="CENTER" spacing="18" style="-fx-padding: 0 0 4px 0;">
+                    <HBox alignment="CENTER" spacing="6">
+                        <Region style="-fx-background-color: #ffffff; -fx-border-color: #b85c38; -fx-border-width: 2.5px; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-min-width: 10px; -fx-min-height: 10px; -fx-max-width: 10px; -fx-max-height: 10px;" />
+                        <Label text="Naskah Kuno" styleClass="chart-legend-item" />
+                    </HBox>
+                    <HBox alignment="CENTER" spacing="6">
+                        <Region style="-fx-background-color: #ffffff; -fx-border-color: #c9963b; -fx-border-width: 2.5px; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-min-width: 10px; -fx-min-height: 10px; -fx-max-width: 10px; -fx-max-height: 10px;" />
+                        <Label text="Lukisan" styleClass="chart-legend-item" />
+                    </HBox>
+                    <HBox alignment="CENTER" spacing="6">
+                        <Region style="-fx-background-color: #ffffff; -fx-border-color: #5a7d65; -fx-border-width: 2.5px; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-min-width: 10px; -fx-min-height: 10px; -fx-max-width: 10px; -fx-max-height: 10px;" />
+                        <Label text="Artefak" styleClass="chart-legend-item" />
+                    </HBox>
+                    <HBox alignment="CENTER" spacing="6">
+                        <Region style="-fx-background-color: #ffffff; -fx-border-color: #3d4451; -fx-border-width: 2.5px; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-min-width: 10px; -fx-min-height: 10px; -fx-max-width: 10px; -fx-max-height: 10px;" />
+                        <Label text="Fosil" styleClass="chart-legend-item" />
+                    </HBox>
+                </HBox>
             </VBox>
 
             <!-- Right Card: Agenda Konservasi -->
