@@ -67,6 +67,26 @@ public class JadwalService {
         jadwalDAO.save(j);
     }
 
+    public void ubahJadwal(JadwalPerawatan j) throws Exception {
+        if (j == null) {
+            throw new IllegalArgumentException("Data jadwal tidak boleh kosong.");
+        }
+        if (j.getIdJadwal() <= 0) {
+            throw new IllegalArgumentException("ID jadwal tidak valid.");
+        }
+        if (j.getIdKoleksi() <= 0) {
+            throw new IllegalArgumentException("Koleksi target perawatan wajib dipilih.");
+        }
+        if (j.getTanggalRencana() == null) {
+            throw new IllegalArgumentException("Tanggal rencana perawatan wajib ditentukan.");
+        }
+        if (j.getKegiatan() == null || j.getKegiatan().trim().isEmpty()) {
+            throw new IllegalArgumentException("Kegiatan perawatan wajib diisi.");
+        }
+
+        jadwalDAO.update(j);
+    }
+
     public boolean ubahStatus(int idJadwal, StatusJadwal status) throws SQLException {
         return jadwalDAO.updateStatus(idJadwal, status);
     }

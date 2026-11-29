@@ -11,8 +11,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -26,12 +28,16 @@ import java.util.List;
  */
 public class TambahJadwalController {
 
+    @FXML private Label lblDialogTitle;
+    @FXML private Label lblDialogSubtitle;
     @FXML private TextField txtCariKoleksi;
     @FXML private ComboBox<Koleksi> cmbKoleksi;
     @FXML private DatePicker dpTanggalRencana;
     @FXML private TextField txtKegiatan;
     @FXML private TextArea txtKeterangan;
+    @FXML private Button btnSimpan;
 
+    private JadwalPerawatan jadwalToEdit;
     private final JadwalService jadwalService = new JadwalService();
     private final KoleksiService koleksiService = new KoleksiService();
     private final ObservableList<Koleksi> masterKoleksiList = FXCollections.observableArrayList();
@@ -86,6 +92,42 @@ public class TambahJadwalController {
         }
     }
 
+    public void setJadwalToEdit(JadwalPerawatan j) {
+        this.jadwalToEdit = j;
+        if (j != null) {
+            if (lblDialogTitle != null) {
+                lblDialogTitle.setText("Ubah Jadwal Perawatan Koleksi");
+            }
+            if (lblDialogSubtitle != null) {
+                lblDialogSubtitle.setText("Perbarui rencana tanggal, kegiatan, atau keterangan agenda perawatan.");
+            }
+            if (btnSimpan != null) {
+                btnSimpan.setText("Perbarui Jadwal");
+            }
+
+            if (j.getTanggalRencana() != null) {
+                dpTanggalRencana.setValue(j.getTanggalRencana());
+            }
+            if (j.getKegiatan() != null) {
+                txtKegiatan.setText(j.getKegiatan());
+            }
+            if (j.getKeterangan() != null) {
+                txtKeterangan.setText(j.getKeterangan());
+            }
+
+            if (txtCariKoleksi != null && j.getKodeKoleksi() != null) {
+                txtCariKoleksi.setText(j.getKodeKoleksi());
+            }
+
+            for (Koleksi k : masterKoleksiList) {
+                if (k.getIdKoleksi() == j.getIdKoleksi()) {
+                    cmbKoleksi.setValue(k);
+                    break;
+                }
+            }
+        }
+    }
+
     public void setOnSuccessCallback(Runnable callback) {
         this.onSuccessCallback = callback;
     }
@@ -123,17 +165,30 @@ public class TambahJadwalController {
         }
 
         try {
-            JadwalPerawatan j = new JadwalPerawatan(
-                    selected.getIdKoleksi(),
-                    tgl,
-                    kegiatan.trim(),
-                    txtKeterangan.getText() != null ? txtKeterangan.getText().trim() : ""
-            );
+            if (jadwalToEdit != null) {
+                jadwalToEdit.setIdKoleksi(selected.getIdKoleksi());
+                jadwalToEdit.setTanggalRencana(tgl);
+                jadwalToEdit.setKegiatan(kegiatan.trim());
+                jadwalToEdit.setKeterangan(txtKeterangan.getText() != null ? txtKeterangan.getText().trim() : "");
 
-            jadwalService.tambahJadwal(j);
-            com.museummate.service.LogAktivitasService.catat("TAMBAH", "jadwal_perawatan", 
-                    "Menambahkan jadwal perawatan untuk " + selected.getKodeRegistrasi() + " (" + selected.getNama() + "): " + kegiatan.trim());
-            AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil disimpan.");
+                jadwalService.ubahJadwal(jadwalToEdit);
+                com.museummate.service.LogAktivitasService.catat("UBAH", "jadwal_perawatan", 
+                        "Memperbarui jadwal perawatan ID #" + jadwalToEdit.getIdJadwal() + " (" + selected.getKodeRegistrasi() + "): " + kegiatan.trim());
+                AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil diperbarui.");
+            } else {
+                JadwalPerawatan j = new JadwalPerawatan(
+                        selected.getIdKoleksi(),
+                        tgl,
+                        kegiatan.trim(),
+                        txtKeterangan.getText() != null ? txtKeterangan.getText().trim() : ""
+                );
+
+                jadwalService.tambahJadwal(j);
+                com.museummate.service.LogAktivitasService.catat("TAMBAH", "jadwal_perawatan", 
+                        "Menambahkan jadwal perawatan untuk " + selected.getKodeRegistrasi() + " (" + selected.getNama() + "): " + kegiatan.trim());
+                AlertHelper.showInfo("Sukses", "Jadwal perawatan berhasil disimpan.");
+            }
+
             com.museummate.util.DataSyncManager.notifyDataChanged();
 
             if (onSuccessCallback != null) {

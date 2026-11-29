@@ -29,8 +29,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
@@ -654,7 +657,9 @@ public class KoleksiController {
 
         VBox photoBox = new VBox(10);
         photoBox.setAlignment(Pos.CENTER);
-        photoBox.setPrefWidth(260);
+        photoBox.setMinWidth(250);
+        photoBox.setPrefWidth(250);
+        photoBox.setMaxWidth(250);
 
         StackPane imgFrame = new StackPane();
         imgFrame.setPrefSize(250, 250);
@@ -693,8 +698,20 @@ public class KoleksiController {
         photoBox.getChildren().addAll(imgFrame, btnGantiFoto);
 
         GridPane grid = new GridPane();
-        grid.setHgap(12);
-        grid.setVgap(8);
+        grid.setHgap(14);
+        grid.setVgap(10);
+        grid.setPadding(new javafx.geometry.Insets(4, 12, 4, 0));
+
+        ColumnConstraints colLabel = new ColumnConstraints();
+        colLabel.setMinWidth(140);
+        colLabel.setPrefWidth(140);
+        colLabel.setHgrow(Priority.NEVER);
+
+        ColumnConstraints colVal = new ColumnConstraints();
+        colVal.setHgrow(Priority.ALWAYS);
+        colVal.setMinWidth(260);
+
+        grid.getColumnConstraints().addAll(colLabel, colVal);
 
         int row = 0;
         addDetailRow(grid, row++, "Kode Registrasi:", selected.getKodeRegistrasi());
@@ -710,17 +727,21 @@ public class KoleksiController {
 
         String khusus = selected.getDeskripsiKhusus();
         if (khusus != null && !khusus.trim().isEmpty()) {
-            addDetailRow(grid, row++, "Atribut OOP Khusus:", khusus);
+            addDetailRow(grid, row++, "Spesifikasi Khusus:", khusus);
         }
 
         ScrollPane scrollPane = new ScrollPane(grid);
         scrollPane.setFitToWidth(true);
-        scrollPane.setPrefWidth(380);
-        scrollPane.setPrefHeight(300);
+        scrollPane.setPrefWidth(450);
+        scrollPane.setMinWidth(380);
+        scrollPane.setPrefHeight(320);
         scrollPane.setStyle("-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;");
+        HBox.setHgrow(scrollPane, Priority.ALWAYS);
 
         mainContent.getChildren().addAll(photoBox, scrollPane);
 
+        dialog.getDialogPane().setPrefWidth(760);
+        dialog.getDialogPane().setMinWidth(700);
         dialog.getDialogPane().setContent(mainContent);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         dialog.showAndWait();
@@ -728,10 +749,13 @@ public class KoleksiController {
 
     private void addDetailRow(GridPane grid, int row, String label, String value) {
         Label lbl = new Label(label);
+        lbl.setMinWidth(Region.USE_PREF_SIZE);
+        lbl.setPrefWidth(140);
         lbl.setStyle("-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12px;");
-        Label val = new Label(value);
+        Label val = new Label(value != null && !value.isBlank() ? value : "-");
         val.setWrapText(true);
-        val.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px;");
+        val.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-line-spacing: 2px;");
+        GridPane.setHgrow(val, Priority.ALWAYS);
         grid.add(lbl, 0, row);
         grid.add(val, 1, row);
     }

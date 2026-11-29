@@ -10,8 +10,8 @@
       stylesheets="@../css/style.css">
 
     <VBox spacing="4">
-        <Label text="Susun Jadwal Perawatan Koleksi" styleClass="page-title" />
-        <Label text="Rencanakan agenda tindakan konservasi preventif maupun kuratif." styleClass="page-subtitle" />
+        <Label fx:id="lblDialogTitle" text="Susun Jadwal Perawatan Koleksi" styleClass="page-title" />
+        <Label fx:id="lblDialogSubtitle" text="Rencanakan agenda tindakan konservasi preventif maupun kuratif." styleClass="page-subtitle" />
     </VBox>
 
     <Separator />
@@ -43,7 +43,7 @@
 
     <HBox alignment="CENTER_RIGHT" spacing="12">
         <Button text="Batal" onAction="#handleBatal" styleClass="btn-secondary" />
-        <Button text="Simpan Jadwal" onAction="#handleSimpan" styleClass="btn-primary" />
+        <Button fx:id="btnSimpan" text="Simpan Jadwal" onAction="#handleSimpan" styleClass="btn-primary" />
     </HBox>
 
 </VBox>

@@ -67,4 +67,23 @@ class NotifikasiJadwalTest {
         assertEquals(StatusJadwal.SELESAI, j1.getStatus());
         assertEquals(StatusJadwal.DIBATALKAN, j2.getStatus());
     }
+
+    @Test
+    @DisplayName("Validasi pembaruan jadwal memastikan integritas data jadwal yang diedit")
+    void testValidasiUbahJadwal() {
+        com.museummate.service.JadwalService service = new com.museummate.service.JadwalService();
+        
+        // ID tidak valid
+        JadwalPerawatan j = new JadwalPerawatan(1, LocalDate.now().plusDays(2), "Kegiatan Valid", "Ket");
+        j.setIdJadwal(0);
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> service.ubahJadwal(j));
+
+        // Data null
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> service.ubahJadwal(null));
+
+        // Kegiatan kosong
+        j.setIdJadwal(10);
+        j.setKegiatan("   ");
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> service.ubahJadwal(j));
+    }
 }

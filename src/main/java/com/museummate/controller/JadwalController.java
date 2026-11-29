@@ -36,6 +36,7 @@ public class JadwalController {
     @FXML private Label lblAlertTerlambatText;
 
     @FXML private Button btnTambahJadwal;
+    @FXML private Button btnUbah;
     @FXML private Button btnSelesai;
     @FXML private Button btnBatal;
     @FXML private Button btnHapus;
@@ -63,6 +64,8 @@ public class JadwalController {
         boolean isAdmin = SessionManager.getInstance().isAdmin();
         btnTambahJadwal.setVisible(isAdmin);
         btnTambahJadwal.setManaged(isAdmin);
+        btnUbah.setVisible(isAdmin);
+        btnUbah.setManaged(isAdmin);
         btnSelesai.setVisible(isAdmin);
         btnSelesai.setManaged(isAdmin);
         btnBatal.setVisible(isAdmin);
@@ -110,6 +113,16 @@ public class JadwalController {
                     setAlignment(Pos.CENTER);
                 }
             }
+        });
+
+        tableJadwal.setRowFactory(tv -> {
+            javafx.scene.control.TableRow<JadwalPerawatan> row = new javafx.scene.control.TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && (!row.isEmpty()) && SessionManager.getInstance().isAdmin()) {
+                    handleUbahJadwal();
+                }
+            });
+            return row;
         });
 
         tableJadwal.setItems(jadwalList);
@@ -160,6 +173,47 @@ public class JadwalController {
             dialogStage.showAndWait();
         } catch (IOException e) {
             AlertHelper.showError("Kesalahan Dialog", "Gagal membuka form jadwal: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    public void handleUbahJadwal() {
+        JadwalPerawatan selected = tableJadwal.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            AlertHelper.showWarning("Peringatan", "Pilih salah satu jadwal perawatan yang ingin diubah.");
+            return;
+        }
+
+        if (selected.getStatus() == StatusJadwal.SELESAI) {
+            AlertHelper.showWarning("Tidak Dapat Diubah", 
+                    "Jadwal perawatan yang telah berstatus 'SELESAI' merupakan riwayat tindakan yang sudah tuntas dan tidak dapat diedit kembali.");
+            return;
+        }
+        if (selected.getStatus() == StatusJadwal.DIBATALKAN) {
+            AlertHelper.showWarning("Tidak Dapat Diubah", 
+                    "Jadwal perawatan yang telah berstatus 'DIBATALKAN' tidak dapat diedit kembali. Silakan buat jadwal baru jika diperlukan.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/museummate/view/tambah_jadwal_dialog.fxml"));
+            Parent root = loader.load();
+
+            TambahJadwalController controller = loader.getController();
+            controller.setJadwalToEdit(selected);
+            controller.setOnSuccessCallback(() -> {
+                loadDataJadwal();
+                com.museummate.util.DataSyncManager.notifyDataChanged();
+            });
+
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Ubah Jadwal Perawatan Koleksi");
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(tableJadwal.getScene().getWindow());
+            dialogStage.setScene(new Scene(root));
+            dialogStage.showAndWait();
+        } catch (IOException e) {
+            AlertHelper.showError("Kesalahan Dialog", "Gagal membuka form edit jadwal: " + e.getMessage());
         }
     }
 

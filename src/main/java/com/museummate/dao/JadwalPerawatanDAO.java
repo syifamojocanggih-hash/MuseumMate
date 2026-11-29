@@ -148,6 +148,19 @@ public class JadwalPerawatanDAO {
         return false;
     }
 
+    public boolean update(JadwalPerawatan j) throws SQLException {
+        String sql = "UPDATE jadwal_perawatan SET id_koleksi = ?, tanggal_rencana = ?, kegiatan = ?, keterangan = ?, diperbarui_pada = CURRENT_TIMESTAMP WHERE id_jadwal = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, j.getIdKoleksi());
+            ps.setDate(2, Date.valueOf(j.getTanggalRencana()));
+            ps.setString(3, j.getKegiatan());
+            ps.setString(4, j.getKeterangan());
+            ps.setInt(5, j.getIdJadwal());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
     public boolean updateStatus(int idJadwal, StatusJadwal newStatus) throws SQLException {
         String sql = "UPDATE jadwal_perawatan SET status = ? WHERE id_jadwal = ?";
         try (Connection conn = DatabaseConnection.getConnection();
